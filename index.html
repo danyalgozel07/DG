@@ -1,0 +1,3601 @@
+```html
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta id="themeColorMeta" name="theme-color" content="#09090b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="YoklamaAsistan" />
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231c1c21'/%3E%3Cstop offset='100%25' stop-color='%23070709'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fff2b2'/%3E%3Cstop offset='35%25' stop-color='%23e5be53'/%3E%3Cstop offset='70%25' stop-color='%23b88928'/%3E%3Cstop offset='100%25' stop-color='%23f6dc82'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='14' y='14' width='484' height='484' rx='112' fill='url(%23bg)' stroke='url(%23gold)' stroke-width='14'/%3E%3Crect x='36' y='36' width='440' height='440' rx='92' fill='none' stroke='rgba(255,255,255,0.08)' stroke-width='3'/%3E%3Ctext x='256' y='324' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif' font-weight='900' font-size='214' letter-spacing='-8' fill='url(%23gold)'%3EDG%3C/text%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="icon.jpg" />
+  <title>YoklamaAsistan</title>
+  <style>
+    /* =========================================================================
+       1. RESET, DESIGN TOKENS & MONOCHROME + 8-COLOR ACCENT SYSTEM
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg: #f4f4f6;
+      --surface: #ffffff;
+      --surface-sub: #f4f4f6;
+      --surface-glass: rgba(255, 255, 255, 0.88);
+      --border: #e4e4e7;
+      --border-strong: #18181b;
+      --text: #09090b;
+      --text-muted: #71717a;
+      --inv-bg: #09090b;
+      --inv-fg: #ffffff;
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+
+      /* Dynamic Accent (Default: Kırmızı) */
+      --accent: #ef4444;
+      --on-accent: #ffffff;
+      --accent-glow: rgba(239, 68, 68, 0.34);
+
+      /* Floating 3D Shadows (Light) */
+      --shadow-float:
+        -10px 16px 32px -6px rgba(9, 9, 11, 0.15),
+        -4px 8px 14px -4px rgba(9, 9, 11, 0.09),
+        0 2px 6px rgba(9, 9, 11, 0.05),
+        inset 1px 1px 0 rgba(255, 255, 255, 0.96);
+      --shadow-modal: 0 24px 60px -12px rgba(9, 9, 11, 0.35);
+      --radius-card: 22px;
+      --radius-modal: 26px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg: #09090b;
+      --surface: #121215;
+      --surface-sub: #1a1a1f;
+      --surface-glass: rgba(14, 14, 18, 0.88);
+      --border: #23232a;
+      --border-strong: #e4e4e7;
+      --text: #f4f4f5;
+      --text-muted: #9ca3af;
+      --inv-bg: #ffffff;
+      --inv-fg: #09090b;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+
+      /* Floating 3D Shadows (Dark) */
+      --shadow-float:
+        -12px 20px 36px -4px rgba(0, 0, 0, 0.92),
+        -5px 10px 18px -2px rgba(0, 0, 0, 0.78),
+        -2px 6px 24px -6px rgba(255, 255, 255, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.11);
+      --shadow-modal: 0 28px 70px -10px rgba(0, 0, 0, 0.88);
+    }
+
+    html, body {
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.14s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    button:active {
+      transform: scale(0.96);
+    }
+
+    /* Strict Click-Safety & Z-Index Hygiene */
+    .hidden,
+    [aria-hidden="true"] {
+      pointer-events: none !important;
+    }
+    .hidden {
+      display: none !important;
+      visibility: hidden !important;
+    }
+
+    /* =========================================================================
+       2. AMBIENT BACKDROP & 680ms DUAL-DIRECTION RADIAL WAVE THEME TRANSITION
+       ========================================================================= */
+    #ambientBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none !important;
+      overflow: hidden;
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.55) 0%, rgba(9, 9, 11, 0.04) 100%),
+        linear-gradient(to right, rgba(9, 9, 11, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(9, 9, 11, 0.032) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+    }
+    html.dark #ambientBackdrop {
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.035) 0%, rgba(0, 0, 0, 0.8) 100%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+    #ambientBackdrop .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(50px);
+      opacity: 0.6;
+      pointer-events: none !important;
+    }
+    #ambientBackdrop .orb-1 {
+      width: 240px; height: 240px; top: 4%; left: -70px;
+      background: radial-gradient(circle, rgba(9, 9, 11, 0.1) 0%, transparent 70%);
+    }
+    #ambientBackdrop .orb-2 {
+      width: 270px; height: 270px; bottom: 8%; right: -80px;
+      background: radial-gradient(circle, rgba(63, 63, 70, 0.1) 0%, transparent 70%);
+    }
+    html.dark #ambientBackdrop .orb-1 {
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.065) 0%, transparent 70%);
+    }
+    html.dark #ambientBackdrop .orb-2 {
+      background: radial-gradient(circle, rgba(161, 161, 170, 0.075) 0%, transparent 70%);
+    }
+
+    ::view-transition,
+    ::view-transition-group(*),
+    ::view-transition-image-pair(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      pointer-events: none !important;
+    }
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none !important;
+      mix-blend-mode: normal !important;
+      display: block;
+    }
+    ::view-transition-old(root) { z-index: 1 !important; }
+    ::view-transition-new(root) { z-index: 9999 !important; }
+
+    /* =========================================================================
+       3. APP SHELL: HEADER, MAIN, BOTTOM NAV
+       ========================================================================= */
+    .app-shell-width {
+      width: 100%;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .app-header {
+      position: relative;
+      z-index: 30;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: max(10px, env(safe-area-inset-top)) 16px 10px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-date {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .primary-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background: var(--inv-bg);
+      color: var(--inv-fg);
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .app-main {
+      position: relative;
+      z-index: 10;
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .tab-panel {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .tab-panel::-webkit-scrollbar { display: none; }
+
+    #tab-home {
+      display: flex;
+      flex-direction: column;
+      gap: 24px; /* balanced gap-6 */
+      padding: 16px 2px 24px; /* pt-4 + natural bottom breathing room */
+    }
+
+    .bottom-nav {
+      position: relative;
+      z-index: 30;
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px max(8px, env(safe-area-inset-bottom));
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px 2px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .nav-btn.active {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    /* =========================================================================
+       4. FLOATING 3D CARDS, SCHEDULE GRID & FOCUS CARD DECK
+       ========================================================================= */
+    .floating-wrap {
+      position: relative;
+      isolation: isolate;
+      flex-shrink: 0;
+    }
+    .floating-wrap::after {
+      content: "";
+      position: absolute;
+      left: -4px; right: 6px; bottom: -10px;
+      height: 16px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: -1;
+      background: radial-gradient(ellipse at 35% 50%, rgba(9, 9, 11, 0.16) 0%, transparent 78%);
+      filter: blur(10px);
+    }
+    html.dark .floating-wrap::after {
+      background: radial-gradient(ellipse at 35% 50%, rgba(255, 255, 255, 0.15) 0%, transparent 78%);
+      filter: blur(13px);
+    }
+
+    .floating-card {
+      position: relative;
+      z-index: 10;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-float);
+      transform: translate3d(0, -2px, 0);
+      overflow: hidden;
+    }
+    html.dark .floating-card {
+      border-bottom-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .card-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+    }
+
+    .sub-pill {
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9999px;
+      padding: 2px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .accent-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .accent-pill {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-radius: 9999px;
+      padding: 3px 10px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Weekly Schedule Grid */
+    .sched-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sched-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      min-width: 0;
+    }
+    .sched-days-row {
+      display: grid;
+      grid-template-columns: 54px repeat(5, minmax(0, 1fr));
+      background: var(--surface-sub);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .sched-days-row > div {
+      padding: 6px 2px;
+      border-right: 1px solid var(--border);
+    }
+    .sched-days-row > div:last-child {
+      border-right: none;
+    }
+    .sched-day-today {
+      background: var(--inv-bg);
+      color: var(--inv-fg);
+    }
+
+    .sched-slot-row {
+      display: grid;
+      grid-template-columns: 54px repeat(5, minmax(0, 1fr));
+      border-bottom: 1px solid var(--border);
+    }
+    .sched-slot-row:last-child {
+      border-bottom: none;
+    }
+    .sched-slot-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--text-muted);
+      border-right: 1px solid var(--border);
+      background: var(--surface-sub);
+    }
+    .sched-cell {
+      min-height: 98px;
+      max-height: 118px;
+      padding: 5px 4px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .sched-cell:last-child {
+      border-right: none;
+    }
+    .sched-course-chip {
+      width: 100%;
+      min-height: 60px;
+      padding: 6px 4px;
+      border-radius: 13px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1.22;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      word-break: break-word;
+      overflow: hidden;
+    }
+    .sched-course-chip span {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .sched-course-chip.selected {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: transparent;
+      box-shadow: 0 6px 18px -4px var(--accent-glow);
+    }
+    .sched-empty-btn {
+      width: 100%;
+      height: 100%;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      opacity: 0.4;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Focus Card Section */
+    .focus-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+    .focus-header-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      min-width: 0;
+    }
+    .focus-stepper {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .step-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .deck-counter {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+
+    .deck-stack-back-1, .deck-stack-back-2 {
+      position: absolute;
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      pointer-events: none;
+    }
+    .deck-stack-back-1 { inset: auto 16px 0 16px; height: 18px; opacity: 0.45; transform: scale(0.95); z-index: 2; }
+    .deck-stack-back-2 { inset: auto 8px 3px 8px; height: 18px; opacity: 0.72; transform: scale(0.98); z-index: 3; }
+
+    #focusCard {
+      padding: 18px;
+      cursor: pointer;
+      touch-action: pan-y;
+      will-change: transform, opacity;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    #focusCard.dragging {
+      transition: none;
+    }
+
+    .focus-badges-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .focus-badges-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .focus-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin: 0 0 6px;
+      word-break: break-word;
+    }
+    .focus-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .focus-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--surface-sub);
+      overflow: hidden;
+    }
+    .focus-progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      background: var(--accent);
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .deck-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 14px; /* mt-3.5 */
+      padding: 0 4px;
+    }
+    .deck-nav-link {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .deck-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .deck-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--border);
+      transition: width 0.22s ease, background-color 0.22s ease;
+    }
+    .deck-dot.active {
+      width: 22px;
+      background: var(--accent);
+    }
+
+    /* =========================================================================
+       5. MODALS & SPRING-ANIMATED FOCUS-CARD SUB-MODAL
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-sheet {
+      width: min(92vw, 440px);
+      max-height: 85dvh;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-modal);
+      box-shadow: var(--shadow-modal);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.95); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .modal-head {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 16px 18px;
+      scrollbar-width: none;
+    }
+    .modal-body::-webkit-scrollbar { display: none; }
+    .modal-foot {
+      flex-shrink: 0;
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Animated Focus-Card Sub-Modal */
+    #settingsSubModal {
+      z-index: 55;
+    }
+    .submodal-card {
+      width: min(92vw, 420px);
+      max-height: 84dvh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow-float), var(--shadow-modal);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: subModalSpring 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes subModalSpring {
+      from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.9); }
+      to   { opacity: 1; transform: translate3d(0, -2px, 0) scale(1); }
+    }
+
+    /* =========================================================================
+       6. FORM CONTROLS, BUTTONS, SWITCHES & COMPONENTS
+       ========================================================================= */
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .input-ctrl {
+      width: 100%;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+    }
+    .input-ctrl:focus {
+      border-color: var(--text);
+    }
+
+    .btn-solid {
+      background: var(--inv-bg);
+      color: var(--inv-fg);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-ghost {
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-danger {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      color: var(--danger);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .seg-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .seg-btn.active {
+      background: var(--inv-bg);
+      color: var(--inv-fg);
+    }
+
+    .settings-row {
+      width: 100%;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+    }
+    .settings-row-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Week Circles in Course Detail */
+    .week-circles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .week-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: var(--surface-sub);
+      border: 1.5px solid var(--border);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .week-circle.used {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: transparent;
+      box-shadow: 0 4px 12px -2px var(--accent-glow);
+    }
+
+    /* Swatch Grid */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .swatch-btn {
+      background: var(--surface-sub);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .swatch-btn.active {
+      border-color: var(--text);
+      background: var(--surface);
+    }
+    .swatch-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      width: 44px;
+      height: 26px;
+      border-radius: 9999px;
+      background: var(--border);
+      position: relative;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease;
+    }
+    .toggle-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 20px; height: 20px;
+      border-radius: 9999px;
+      background: var(--surface);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toggle-switch.on {
+      background: var(--accent);
+    }
+    .toggle-switch.on::after {
+      transform: translateX(18px);
+      background: var(--on-accent);
+    }
+
+    /* =========================================================================
+       7. LIVE IN-APP CAMERA MODAL (#cameraModal)
+       ========================================================================= */
+    #cameraModal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .cam-top {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(14px, env(safe-area-inset-top)) 16px 12px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+    }
+    .cam-circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+    }
+    .cam-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #000;
+    }
+    #cameraVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cam-guide-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .cam-frame {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 4 / 3;
+      border-radius: 22px;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.44);
+    }
+    .cam-guide-pill {
+      margin-top: 14px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.68);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .cam-status-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      background: rgba(0, 0, 0, 0.86);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      text-align: center;
+      color: #ffffff;
+    }
+    .cam-bottom {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px max(22px, env(safe-area-inset-bottom));
+      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    }
+    .cam-shutter {
+      width: 72px;
+      height: 72px;
+      border-radius: 9999px;
+      border: 4px solid #ffffff;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cam-shutter::after {
+      content: "";
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      background: #ffffff;
+    }
+
+    /* =========================================================================
+       8. TOAST BANNER (STRICTLY pointer-events: none)
+       ========================================================================= */
+    #toastBanner {
+      position: fixed;
+      bottom: max(76px, calc(env(safe-area-inset-bottom) + 68px));
+      left: 50%;
+      transform: translate3d(-50%, 8px, 0);
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none !important;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #toastBanner.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0);
+    }
+    #toastMessage {
+      background: var(--inv-bg);
+      color: var(--inv-fg);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      max-width: 90vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Utility Layout Helpers */
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+    .stack-md { display: flex; flex-direction: column; gap: 12px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .muted { color: var(--text-muted); }
+    .mono { font-family: var(--font-mono); }
+    .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .spinner {
+      width: 24px; height: 24px;
+      border: 2.5px solid var(--border);
+      border-top-color: var(--text);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 0 auto;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* =========================================================================
+       9. OPENING SPLASH ANIMATION (DG BLACK & GOLD, ~1.1s)
+       ========================================================================= */
+    #dgSplashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      opacity: 1;
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #dgSplashScreen.splash-out {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none !important;
+    }
+    .dg-splash-icon {
+      position: relative;
+      width: 98px;
+      height: 98px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow:
+        0 18px 42px -10px rgba(0, 0, 0, 0.75),
+        0 0 28px -6px rgba(229, 190, 83, 0.38);
+      animation: dgIconPop 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .dg-splash-icon svg,
+    .dg-splash-icon img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .dg-splash-icon img {
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+    .dg-splash-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      animation: dgTextUp 0.52s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .dg-splash-bar {
+      width: 68px;
+      height: 3px;
+      border-radius: 9999px;
+      background: var(--border);
+      overflow: hidden;
+      animation: dgTextUp 0.45s 0.16s ease both;
+    }
+    .dg-splash-bar-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #b88928, #f6dc82, #e5be53);
+      transform-origin: left center;
+      animation: dgBarFill 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes dgIconPop {
+      0%   { opacity: 0; transform: scale(0.76) translateY(10px); }
+      65%  { opacity: 1; transform: scale(1.04) translateY(0); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes dgTextUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes dgBarFill {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- OPENING SPLASH ANIMATION (DG BLACK & GOLD) -->
+  <div id="dgSplashScreen" aria-hidden="false">
+    <div class="dg-splash-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+        <defs>
+          <linearGradient id="spBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1c1c21"/>
+            <stop offset="100%" stop-color="#070709"/>
+          </linearGradient>
+          <linearGradient id="spGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff2b2"/>
+            <stop offset="35%" stop-color="#e5be53"/>
+            <stop offset="70%" stop-color="#b88928"/>
+            <stop offset="100%" stop-color="#f6dc82"/>
+          </linearGradient>
+        </defs>
+        <rect x="14" y="14" width="484" height="484" rx="112" fill="url(#spBg)" stroke="url(#spGold)" stroke-width="14"/>
+        <rect x="36" y="36" width="440" height="440" rx="92" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3"/>
+        <text x="256" y="324" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Arial,sans-serif" font-weight="900" font-size="214" letter-spacing="-8" fill="url(#spGold)">DG</text>
+      </svg>
+      <img src="icon.jpg" alt="DG" onload="this.style.opacity='1'" onerror="this.remove()" />
+    </div>
+    <div class="dg-splash-title">YoklamaAsistan</div>
+    <div class="dg-splash-bar"><div class="dg-splash-bar-fill"></div></div>
+  </div>
+
+  <!-- AMBIENT BACKDROP -->
+  <div id="ambientBackdrop" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- TOP HEADER BAR (DATE + SETTINGS + ADD COURSE) -->
+  <header class="app-header app-shell-width">
+    <span id="headerDateText" class="header-date">...</span>
+    <div class="header-actions">
+      <button id="openSettingsBtn" type="button" class="icon-circle-btn" aria-label="Settings">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <button id="openAddCourseBtn" type="button" class="primary-pill-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        <span data-i18n="addCourseBtn">Ders Ekle</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="app-main app-shell-width">
+
+    <!-- TAB 1: ATTENDANCE (WEEKLY SCHEDULE TOP + FOCUS CARD BOTTOM) -->
+    <section id="tab-home" class="tab-panel">
+      <!-- 1. WEEKLY SCHEDULE -->
+      <div class="floating-wrap">
+        <div class="floating-card">
+          <div class="sched-header">
+            <div class="sched-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <line x1="3" y1="9" x2="21" y2="9"></line>
+                <line x1="3" y1="15" x2="21" y2="15"></line>
+                <line x1="9" y1="3" x2="9" y2="21"></line>
+                <line x1="15" y1="3" x2="15" y2="21"></line>
+              </svg>
+              <span class="truncate" data-i18n="weeklySchedule">Haftalık Ders Programı</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <span id="statTotalBadge" class="sub-pill">0</span>
+              <span id="statCriticalBadge" class="sub-pill">0</span>
+            </div>
+          </div>
+
+          <div class="sched-days-row">
+            <div class="muted" data-i18n="periodCol">Dönem</div>
+            <div id="col-head-0">Pzt</div>
+            <div id="col-head-1">Sal</div>
+            <div id="col-head-2">Çar</div>
+            <div id="col-head-3">Per</div>
+            <div id="col-head-4">Cum</div>
+          </div>
+
+          <div id="timetableGrid"></div>
+        </div>
+      </div>
+
+      <!-- 2. FOCUS CARD DECK -->
+      <div style="flex-shrink:0;">
+        <div class="focus-header">
+          <div class="focus-header-left">
+            <span class="accent-dot"></span>
+            <span class="truncate" data-i18n="focusCardHeader">ODAK KARTI (DETAY İÇİN DOKUN)</span>
+          </div>
+          <div class="focus-stepper">
+            <button id="btnDeckPrevTop" type="button" class="step-btn" aria-label="Previous">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <span id="deckCounter" class="deck-counter">0 / 0</span>
+            <button id="btnDeckNextTop" type="button" class="step-btn" aria-label="Next">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="floating-wrap" style="padding-bottom:6px;">
+          <div class="deck-stack-back-1"></div>
+          <div class="deck-stack-back-2"></div>
+          <div id="focusCard" class="floating-card">
+            <div id="focusCardContent"></div>
+          </div>
+        </div>
+
+        <div class="deck-footer">
+          <button id="btnDeckPrevBottom" type="button" class="deck-nav-link">
+            <span>&larr;</span> <span data-i18n="prev">Önceki</span>
+          </button>
+          <div id="deckDots" class="deck-dots"></div>
+          <button id="btnDeckNextBottom" type="button" class="deck-nav-link">
+            <span data-i18n="next">Sonraki</span> <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: IMPORT SCHEDULE -->
+    <section id="tab-import" class="tab-panel hidden" style="padding:14px 0 20px;">
+      <div class="stack-md">
+        <div class="card-box stack-md">
+          <div>
+            <div style="font-size:14px;font-weight:800;" data-i18n="importTitle">Ders Programı Aktar</div>
+            <div class="muted" style="font-size:12px;margin-top:2px;" data-i18n="importSubtitle">Görseli Gemini Vision AI ile tara veya OBS metnini yapıştır.</div>
+          </div>
+
+          <div class="segmented">
+            <button id="btnModeVision" type="button" class="seg-btn active" data-i18n="modeVision">Görsel Tara (AI)</button>
+            <button id="btnModePaste" type="button" class="seg-btn" data-i18n="modePaste">OBS Metin Yapıştır</button>
+          </div>
+
+          <div id="importPanelVision" class="stack-sm">
+            <div class="grid-2">
+              <button id="btnOpenCamera" type="button" class="btn-solid" style="flex-direction:column;padding:16px 10px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+                <span data-i18n="takePhoto">Kamerayla Çek</span>
+              </button>
+              <button id="btnPickGallery" type="button" class="btn-ghost" style="flex-direction:column;padding:16px 10px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span data-i18n="chooseGallery">Galeriden Seç</span>
+              </button>
+            </div>
+            <input id="galleryFileInput" type="file" accept="image/*" class="hidden" />
+            <p class="muted" style="font-size:11px;text-align:center;margin:4px 0 0;" data-i18n="visionHint">
+              Görsel Gemini Vision AI ile okunur; ders ve eğitmen adları değiştirilmeden eklenir.
+            </p>
+          </div>
+
+          <div id="importPanelPaste" class="stack-sm hidden">
+            <div class="row-between">
+              <span class="muted" style="font-size:11px;font-weight:700;" data-i18n="pasteHint">OBS Metni, Dikey Çizgili (|) veya JSON</span>
+              <button id="btnFillSample" type="button" style="font-size:11px;font-weight:800;text-decoration:underline;" data-i18n="fillSample">Örnek Doldur</button>
+            </div>
+            <textarea id="obsPasteArea" rows="5" class="input-ctrl mono" style="font-size:11.5px;resize:vertical;"></textarea>
+            <button id="btnParseText" type="button" class="btn-solid" style="width:100%;" data-i18n="parseTextBtn">Metinden Dersleri Ayır</button>
+          </div>
+        </div>
+
+        <div id="scanLoadingBox" class="card-box hidden" style="text-align:center;">
+          <div class="spinner"></div>
+          <p style="font-size:12px;font-weight:700;margin:10px 0 0;" data-i18n="scanningMsg">Görsel Gemini Vision AI ile okunuyor...</p>
+        </div>
+
+        <div id="importPreviewBox" class="card-box stack-md hidden">
+          <div class="row-between">
+            <div>
+              <div style="font-size:13px;font-weight:800;" data-i18n="parsedCoursesTitle">Ayrıştırılan Dersler</div>
+              <div class="muted" style="font-size:11px;" data-i18n="parsedCoursesSub">Kaydetmek istediklerini seçip onayla.</div>
+            </div>
+            <span id="importSelectedCount" class="sub-pill">0</span>
+          </div>
+          <div id="importPreviewList" class="stack-sm" style="max-height:260px;overflow-y:auto;"></div>
+          <div style="display:flex;gap:8px;">
+            <button id="btnCancelImport" type="button" class="btn-ghost" data-i18n="cancel">İptal</button>
+            <button id="btnConfirmImport" type="button" class="btn-solid" style="flex:1;" data-i18n="addToSchedule">Programa Ekle</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: NOTIFICATIONS -->
+    <section id="tab-notifications" class="tab-panel hidden" style="padding:14px 0 20px;">
+      <div class="stack-md">
+        <div class="card-box stack-sm">
+          <div class="row-between">
+            <span style="display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;" class="muted">
+              <span class="accent-dot"></span>
+              <span data-i18n="nextClassLabel">Sıradaki Ders</span>
+            </span>
+            <span id="nextClassCountdown" class="sub-pill mono">--:--:--</span>
+          </div>
+          <div id="nextClassTitle" style="font-size:15px;font-weight:900;">...</div>
+          <div id="nextClassMeta" class="muted" style="font-size:12px;">...</div>
+        </div>
+
+        <div class="card-box stack-sm">
+          <div class="row-between">
+            <span class="muted" style="font-size:11px;font-weight:800;text-transform:uppercase;" data-i18n="todayCheckinTitle">Bugünkü Dersler</span>
+            <span id="todayDayBadge" class="sub-pill">...</span>
+          </div>
+          <div id="todayScheduleList" class="stack-sm"></div>
+        </div>
+
+        <div class="card-box stack-md">
+          <div class="row-between">
+            <div>
+              <div style="font-size:13px;font-weight:800;" data-i18n="notifTitle">Bildirim Tercihleri</div>
+              <div class="muted" style="font-size:11px;" data-i18n="notifSub">Tarayıcı izni ve hatırlatıcılar.</div>
+            </div>
+            <span id="notifPermBadge" class="sub-pill">...</span>
+          </div>
+
+          <div class="row-between" style="padding-top:8px;border-top:1px solid var(--border);">
+            <div>
+              <div style="font-size:12px;font-weight:700;" data-i18n="remBeforeTitle">Ders Öncesi Hatırlatma</div>
+              <div class="muted" style="font-size:11px;" data-i18n="remBeforeSub">Dersten 15 dk önce uyar</div>
+            </div>
+            <button id="toggleRemBefore" type="button" class="toggle-switch" aria-label="Toggle"></button>
+          </div>
+
+          <div class="row-between">
+            <div>
+              <div style="font-size:12px;font-weight:700;" data-i18n="remAfterTitle">Ders Sonrası Yoklama</div>
+              <div class="muted" style="font-size:11px;" data-i18n="remAfterSub">Ders bitiminde katılım sor</div>
+            </div>
+            <button id="toggleRemAfter" type="button" class="toggle-switch" aria-label="Toggle"></button>
+          </div>
+
+          <button id="btnRequestNotifPerm" type="button" class="btn-solid" style="width:100%;" data-i18n="grantPermBtn">Bildirim İzni Ver</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SMART ASSISTANT -->
+    <section id="tab-assistant" class="tab-panel hidden" style="padding:14px 0 10px;display:flex;flex-direction:column;gap:10px;overflow:hidden;">
+      <div id="assistantSummaryCards" class="grid-3" style="flex-shrink:0;"></div>
+
+      <div class="card-box" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:14px;">
+        <div class="row-between" style="padding-bottom:8px;border-bottom:1px solid var(--border);flex-shrink:0;">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <div style="width:32px;height:32px;border-radius:10px;background:var(--inv-bg);color:var(--inv-fg);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path></svg>
+            </div>
+            <div style="min-width:0;">
+              <div style="font-size:12px;font-weight:800;" class="truncate" data-i18n="assistantTitle">Yoklama Asistanı</div>
+              <div class="muted truncate" style="font-size:10px;" data-i18n="assistantSub">Gerçek ders ve devamsızlık verilerini anlık analiz eder.</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="assistantChatBox" class="stack-sm" style="flex:1;min-height:0;overflow-y:auto;padding-right:2px;font-size:12px;"></div>
+
+        <div id="assistantQuickChips" style="display:flex;gap:6px;overflow-x:auto;flex-shrink:0;scrollbar-width:none;"></div>
+
+        <form id="assistantForm" style="display:flex;gap:6px;flex-shrink:0;">
+          <input id="assistantInput" type="text" class="input-ctrl" style="flex:1;padding:9px 12px;font-size:12px;" />
+          <button type="submit" class="btn-solid" style="padding:9px 14px;" data-i18n="sendBtn">Gönder</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM TAB BAR (4 TABS) -->
+  <nav class="bottom-nav app-shell-width">
+    <button type="button" data-tab="home" class="nav-btn active">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+      <span data-i18n="navHome">Yoklama</span>
+    </button>
+    <button type="button" data-tab="import" class="nav-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+      <span data-i18n="navImport">Program Aktar</span>
+    </button>
+    <button type="button" data-tab="notifications" class="nav-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+      <span data-i18n="navAlerts">Bildirim</span>
+    </button>
+    <button type="button" data-tab="assistant" class="nav-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"></rect><circle cx="12" cy="5" r="2"></circle><path d="M12 7v4"></path></svg>
+      <span data-i18n="navAssistant">Asistan</span>
+    </button>
+  </nav>
+
+  <!-- MODAL 1: COURSE DETAIL (#detailModal) -->
+  <div id="detailModal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="accent-dot"></span>
+          <span style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;" class="muted" data-i18n="detailModalHeader">Ders Detayı & Yoklama</span>
+        </div>
+        <button id="btnCloseDetail" type="button" class="icon-circle-btn" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div id="detailModalBody" class="modal-body stack-md"></div>
+      <div class="modal-foot">
+        <button id="btnDetailEdit" type="button" class="btn-ghost" data-i18n="edit">Düzenle</button>
+        <button id="btnDetailDelete" type="button" class="btn-danger" data-i18n="delete">Sil</button>
+        <button id="btnDetailDone" type="button" class="btn-solid" style="flex:1;" data-i18n="close">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADD / EDIT COURSE (#courseFormModal) -->
+  <div id="courseFormModal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="courseFormTitle" style="margin:0;font-size:15px;font-weight:800;">Yeni Ders Ekle</h3>
+        <button id="btnCloseCourseForm" type="button" class="icon-circle-btn" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body stack-sm">
+        <div>
+          <label class="field-label" data-i18n="labelCourseName">Ders Adı *</label>
+          <input id="fName" type="text" class="input-ctrl" />
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" data-i18n="labelDay">Gün *</label>
+            <select id="fDay" class="input-ctrl"></select>
+          </div>
+          <div>
+            <label class="field-label" data-i18n="labelPeriod">Dönem *</label>
+            <select id="fSlot" class="input-ctrl"></select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" data-i18n="labelInstructor">Öğretim Üyesi</label>
+            <input id="fInstructor" type="text" class="input-ctrl" />
+          </div>
+          <div>
+            <label class="field-label" data-i18n="labelRoom">Sınıf / Amfi</label>
+            <input id="fRoom" type="text" class="input-ctrl" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label class="field-label" data-i18n="labelMaxWeeks">Devamsızlık Hakkı</label>
+            <input id="fLimit" type="number" min="1" max="12" value="4" class="input-ctrl mono" style="text-align:center;" />
+          </div>
+          <div>
+            <label class="field-label" data-i18n="labelStartTime">Saat (İsteğe Bağlı)</label>
+            <input id="fTime" type="text" placeholder="09:00" class="input-ctrl mono" style="text-align:center;" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="btnSaveCourse" type="button" class="btn-solid" style="width:100%;" data-i18n="saveCourseBtn">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: SETTINGS (#settingsModal) -->
+  <div id="settingsModal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="accent-dot"></span>
+          <h3 style="margin:0;font-size:15px;font-weight:800;" data-i18n="settingsTitle">Ayarlar</h3>
+        </div>
+        <button id="btnCloseSettings" type="button" class="icon-circle-btn" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="modal-body stack-md">
+        <!-- TOP FIXED: APPEARANCE THEME (680ms RADIAL WAVE) -->
+        <div style="background:var(--surface-sub);border:1px solid var(--border);border-radius:16px;padding:12px;" class="stack-sm">
+          <div style="font-size:12px;font-weight:800;" data-i18n="appearanceTheme">Görünüm Teması</div>
+          <div class="segmented" style="background:var(--surface);">
+            <button id="btnThemeLight" type="button" class="seg-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>
+              <span data-i18n="lightMode">Açık Mod</span>
+            </button>
+            <button id="btnThemeDark" type="button" class="seg-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+              <span data-i18n="darkMode">Koyu Mod</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SETTINGS OPTION ROWS -->
+        <div class="stack-sm">
+          <button type="button" data-sub="accent" class="settings-row">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+              <span class="settings-row-icon"><span class="accent-dot" style="width:16px;height:16px;"></span></span>
+              <div style="min-width:0;">
+                <div style="font-size:12.5px;font-weight:800;" data-i18n="optAccent">Vurgu Rengi</div>
+                <div id="optAccentVal" class="muted truncate" style="font-size:11px;">Kırmızı</div>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" class="muted"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <button type="button" data-sub="limits" class="settings-row">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+              <span class="settings-row-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+              </span>
+              <div style="min-width:0;">
+                <div style="font-size:12.5px;font-weight:800;" data-i18n="optLimits">Devamsızlık Hakkı</div>
+                <div id="optLimitsVal" class="muted truncate" style="font-size:11px;">...</div>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" class="muted"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <button type="button" data-sub="language" class="settings-row">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+              <span class="settings-row-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              </span>
+              <div style="min-width:0;">
+                <div style="font-size:12.5px;font-weight:800;" data-i18n="optLanguage">Dil / Ziman / Language</div>
+                <div id="optLangVal" class="muted truncate" style="font-size:11px;">Türkçe</div>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" class="muted"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <button type="button" data-sub="backup" class="settings-row">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+              <span class="settings-row-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              </span>
+              <div style="min-width:0;">
+                <div style="font-size:12.5px;font-weight:800;" data-i18n="optBackup">Veri Yedekleme</div>
+                <div class="muted truncate" style="font-size:11px;" data-i18n="optBackupSub">JSON dışa aktar / geri yükle</div>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" class="muted"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <button type="button" data-sub="apikey" class="settings-row">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+              <span class="settings-row-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+              </span>
+              <div style="min-width:0;">
+                <div style="font-size:12.5px;font-weight:800;" data-i18n="optApiKey">Vision AI Anahtarı</div>
+                <div id="optApiKeyVal" class="muted truncate" style="font-size:11px;">Opsiyonel</div>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" class="muted"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <button type="button" data-sub="reset" class="settings-row">
+            <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+              <span class="settings-row-icon" style="color:var(--danger);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+              </span>
+              <div style="min-width:0;">
+                <div style="font-size:12.5px;font-weight:800;" data-i18n="optReset">Dönem Sıfırlama</div>
+                <div class="muted truncate" style="font-size:11px;" data-i18n="optResetSub">Devamsızlık veya tüm program</div>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" class="muted"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button id="btnSettingsDone" type="button" class="btn-solid" style="width:100%;" data-i18n="close">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: ANIMATED FOCUS-CARD SETTINGS SUB-MODAL (#settingsSubModal) -->
+  <div id="settingsSubModal" class="modal-backdrop hidden" aria-hidden="true">
+    <div class="submodal-card">
+      <div class="modal-head">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="accent-dot"></span>
+          <h3 id="subModalTitle" style="margin:0;font-size:14px;font-weight:800;">...</h3>
+        </div>
+        <button id="btnCloseSubModal" type="button" class="icon-circle-btn" aria-label="Back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div id="subModalBody" class="modal-body stack-md"></div>
+      <div class="modal-foot">
+        <button id="btnSubModalBack" type="button" class="btn-solid" style="width:100%;" data-i18n="backToSettings">Ayarlara Dön</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: LIVE IN-APP CAMERA VIEWFINDER (#cameraModal) -->
+  <div id="cameraModal" class="hidden" aria-hidden="true">
+    <div class="cam-top">
+      <button id="btnCloseCamera" type="button" class="cam-circle-btn" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div style="display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:9999px;background:rgba(0,0,0,0.58);border:1px solid rgba(255,255,255,0.16);color:#fff;font-size:12px;font-weight:800;">
+        <span class="accent-dot"></span>
+        <span data-i18n="cameraTitle">Programı Tara</span>
+      </div>
+      <button id="btnSwitchCamera" type="button" class="cam-circle-btn" aria-label="Switch Camera">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"></path><path d="M13 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      </button>
+    </div>
+
+    <div class="cam-stage">
+      <video id="cameraVideo" autoplay playsinline muted></video>
+      <div class="cam-guide-layer">
+        <div class="cam-frame"></div>
+        <div class="cam-guide-pill" data-i18n="cameraGuideHint">Ders programını çerçevenin içine hizala</div>
+      </div>
+      <div id="cameraStatusOverlay" class="cam-status-overlay hidden">
+        <p id="cameraStatusText" style="margin:0;font-size:12.5px;font-weight:700;max-width:300px;line-height:1.5;"></p>
+        <button id="btnCameraOverlayFallback" type="button" class="btn-solid hidden" style="background:#fff;color:#09090b;" data-i18n="cameraFallbackBtn">Dosya / Galeri Seç</button>
+      </div>
+    </div>
+
+    <div class="cam-bottom">
+      <button id="btnCameraFallback" type="button" class="cam-circle-btn" aria-label="Gallery Fallback">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+      </button>
+      <button id="btnCameraShutter" type="button" class="cam-shutter" aria-label="Capture"></button>
+      <div style="width:40px;"></div>
+    </div>
+  </div>
+
+  <!-- HIDDEN BACKUP IMPORT INPUT -->
+  <input id="backupFileInput" type="file" accept="application/json,.json" class="hidden" />
+
+  <!-- NON-BLOCKING TOAST -->
+  <div id="toastBanner" aria-live="polite">
+    <div id="toastMessage"></div>
+  </div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    // =========================================================================
+    // 1. CONSTANTS, ACCENTS & DEFAULT SAMPLE DATA
+    // =========================================================================
+    const STORAGE_KEYS = {
+      courses: "ya_courses_v3",
+      prefs: "ya_prefs_v3",
+      apiKey: "ya_gemini_key_v1"
+    };
+
+    const ACCENTS = [
+      { id: "red",       hex: "#ef4444", on: "#ffffff", glow: "rgba(239,68,68,0.34)" },
+      { id: "blue",      hex: "#3b82f6", on: "#ffffff", glow: "rgba(59,130,246,0.34)" },
+      { id: "turquoise", hex: "#14b8a6", on: "#09090b", glow: "rgba(20,184,166,0.34)" },
+      { id: "gold",      hex: "#d4af37", on: "#09090b", glow: "rgba(212,175,55,0.38)" },
+      { id: "yellow",    hex: "#eab308", on: "#09090b", glow: "rgba(234,179,8,0.34)" },
+      { id: "green",     hex: "#22c55e", on: "#09090b", glow: "rgba(34,197,94,0.34)" },
+      { id: "pink",      hex: "#ec4899", on: "#ffffff", glow: "rgba(236,72,153,0.34)" },
+      { id: "purple",    hex: "#a855f7", on: "#ffffff", glow: "rgba(168,85,247,0.34)" }
+    ];
+
+    const DEFAULT_COURSES = [
+      { id: "c1", name: "SİYASAL DÜŞÜNCELER TARİHİ", instructor: "Sait Ebinç",      room: "1. Kat Amfi 2",   day: 0, slot: "am", time: "09:00", limit: 4, logs: [{ id: "l1", date: "14.12.2026", note: "" }] },
+      { id: "c2", name: "MESLEKİ İNGİLİZCE",         instructor: "Öğr. Gör. Demir", room: "Derslik 204",     day: 0, slot: "pm", time: "13:30", limit: 4, logs: [] },
+      { id: "c3", name: "İDARE HUKUKU",              instructor: "Doç. Dr. Kaya",   room: "1. Kat Amfi 1",   day: 1, slot: "am", time: "09:30", limit: 4, logs: [] },
+      { id: "c4", name: "BORÇLAR HUKUKU",            instructor: "Dr. Yılmaz",      room: "2. Kat Amfi 3",   day: 1, slot: "pm", time: "14:00", limit: 4, logs: [] },
+      { id: "c5", name: "KENTLEŞME POLİTİKASI",      instructor: "Aytaç Duran",     room: "1. Kat Amfi 2",   day: 2, slot: "am", time: "10:00", limit: 4, logs: [] },
+      { id: "c6", name: "TÜRK KAMU YÖNETİMİ",        instructor: "Prof. Dr. Arslan",room: "1. Kat Amfi 1",   day: 2, slot: "pm", time: "13:30", limit: 4, logs: [] },
+      { id: "c7", name: "KAMU MALİYESİ",             instructor: "Dr. Çelik",       room: "Derslik 105",     day: 3, slot: "pm", time: "14:00", limit: 4, logs: [] },
+      { id: "c8", name: "İSTATİSTİK",                instructor: "Dr. Aydın",       room: "Bilgisayar Lab",  day: 4, slot: "am", time: "09:30", limit: 4, logs: [] }
+    ];
+
+    // =========================================================================
+    // 2. COMPLETE TRILINGUAL I18N (TR / KU KURMANCÎ / EN)
+    // =========================================================================
+    const I18N = {
+      tr: {
+        langName: "Türkçe",
+        addCourseBtn: "Ders Ekle",
+        weeklySchedule: "Haftalık Ders Programı",
+        courseUnit: "Ders",
+        criticalUnit: "Kritik",
+        periodCol: "Dönem",
+        am: "Öğleden Önce",
+        pm: "Öğleden Sonra",
+        amBreak: "Öğleden<br>Önce",
+        pmBreak: "Öğleden<br>Sonra",
+        weekdaysFull: ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"],
+        weekdaysShort: ["Pzt", "Sal", "Çar", "Per", "Cum"],
+        focusCardHeader: "ODAK KARTI (DETAY İÇİN DOKUN)",
+        prev: "Önceki",
+        next: "Sonraki",
+        wk: "hf",
+        left: "Kalan",
+        critical: "Kritik",
+        limitFull: "Sınır Doldu",
+        noCoursesTitle: "Henüz kayıtlı ders yok",
+        noCoursesSub: "+ Ders Ekle veya Program Aktar sekmesinden ders ekleyebilirsin.",
+        navHome: "Yoklama",
+        navImport: "Program Aktar",
+        navAlerts: "Bildirim",
+        navAssistant: "Asistan",
+        detailModalHeader: "Ders Detayı & Yoklama",
+        edit: "Düzenle",
+        delete: "Sil",
+        confirmDelete: "Emin misin?",
+        close: "Kapat",
+        cancel: "İptal",
+        saveCourseBtn: "Kaydet",
+        newCourseTitle: "Yeni Ders Ekle",
+        editCourseTitle: "Dersi Düzenle",
+        labelCourseName: "Ders Adı *",
+        labelDay: "Gün *",
+        labelPeriod: "Dönem *",
+        labelInstructor: "Öğretim Üyesi",
+        labelRoom: "Sınıf / Amfi",
+        labelMaxWeeks: "Devamsızlık Hakkı (hf)",
+        labelStartTime: "Saat (İsteğe Bağlı)",
+        weekCirclesTitle: "Hafta Daireleri (Dokunarak İşaretle)",
+        notePh: "İsteğe bağlı not (örn: Raporlu, İzinli)",
+        plusOne: "+1 Gitmedim",
+        minusOne: "-1 Geri Al",
+        historyTitle: "Devamsızlık Geçmişi",
+        noLogs: "Henüz devamsızlık kaydı yok.",
+        defaultNote: "Devamsızlık",
+        settingsTitle: "Ayarlar",
+        appearanceTheme: "Görünüm Teması",
+        lightMode: "Açık Mod",
+        darkMode: "Koyu Mod",
+        optAccent: "Vurgu Rengi",
+        optLimits: "Devamsızlık Hakkı",
+        optLanguage: "Dil / Ziman / Language",
+        optBackup: "Veri Yedekleme",
+        optBackupSub: "JSON dışa aktar / geri yükle",
+        optApiKey: "Vision AI Anahtarı",
+        optReset: "Dönem Sıfırlama",
+        optResetSub: "Devamsızlık veya tüm program",
+        backToSettings: "Ayarlara Dön",
+        livePreview: "CANLI ÖNİZLEME",
+        colors: { red: "Kırmızı", blue: "Mavi", turquoise: "Turkuaz", gold: "Gold", yellow: "Sarı", green: "Yeşil", pink: "Pembe", purple: "Mor" },
+        defaultLimitTitle: "Varsayılan Hak",
+        applyAll: "Tümüne Uygula",
+        perCourseTitle: "Derse Göre Özelleştirme",
+        customBadge: "Özel",
+        limitsSummary: (d, c) => c > 0 ? `Varsayılan: ${d} hf • ${c} özel` : `Varsayılan: ${d} hf`,
+        langNote: "Sadece uygulama arayüzü çevrilir. Ders, hoca, sınıf adları ve notlar değişmez.",
+        backupDesc: "Tüm ders programını, devamsızlık geçmişini ve ayarlarını tek bir .json dosyasında yedekleyip geri yükleyebilirsin.",
+        exportJson: "Yedek İndir (.json)",
+        importJson: "Yedekten Geri Yükle (.json)",
+        apiKeyDesc: "Kamera veya galeriden tablo taramak için isteğe bağlı Google AI Studio anahtarını kaydedebilirsin.",
+        apiKeySaved: "Kayıtlı",
+        apiKeyOptional: "Opsiyonel",
+        save: "Kaydet",
+        clear: "Sil",
+        resetDesc: "Güvenlik için sıfırlama butonuna iki kez (5 sn içinde) dokunman gerekir.",
+        resetAbsBtn: "Sadece Devamsızlıkları Sıfırla",
+        resetAbsConfirm: "Onaylamak için tekrar dokun",
+        clearAllBtn: "Tüm Dersleri Temizle",
+        clearAllConfirm: "Emin misin? Tekrar dokun",
+        importTitle: "Ders Programı Aktar",
+        importSubtitle: "Görseli Gemini Vision AI ile tara veya OBS metnini yapıştır.",
+        modeVision: "Görsel Tara (AI)",
+        modePaste: "OBS Metin Yapıştır",
+        takePhoto: "Kamerayla Çek",
+        chooseGallery: "Galeriden Seç",
+        visionHint: "Görsel Gemini Vision AI ile okunur; ders ve eğitmen adları değiştirilmeden eklenir.",
+        pasteHint: "OBS Metni, Dikey Çizgili (|) veya JSON",
+        fillSample: "Örnek Doldur",
+        parseTextBtn: "Metinden Dersleri Ayır",
+        scanningMsg: "Görsel Gemini Vision AI ile okunuyor...",
+        parsedCoursesTitle: "Ayrıştırılan Dersler",
+        parsedCoursesSub: "Kaydetmek istediklerini seçip onayla.",
+        addToSchedule: "Programa Ekle",
+        cameraTitle: "Programı Tara",
+        cameraGuideHint: "Ders programını çerçevenin içine hizala",
+        cameraStarting: "Kamera başlatılıyor...",
+        cameraBlocked: "Kamera erişimi tarayıcı veya izin nedeniyle açılamadı. Dosya / galeri seçicisiyle devam edebilirsin.",
+        cameraFallbackBtn: "Dosya / Galeri Seç",
+        nextClassLabel: "Sıradaki Ders",
+        noTimedClass: "Saatli ders bulunamadı",
+        noTimedMeta: "Derslerine saat eklediğinde canlı geri sayım görünür.",
+        todayCheckinTitle: "Bugünkü Dersler",
+        noTodayClasses: "Bugün kayıtlı ders yok.",
+        notifTitle: "Bildirim Tercihleri",
+        notifSub: "Tarayıcı izni ve hatırlatıcılar.",
+        remBeforeTitle: "Ders Öncesi Hatırlatma",
+        remBeforeSub: "Dersten 15 dk önce uyar",
+        remAfterTitle: "Ders Sonrası Yoklama",
+        remAfterSub: "Ders bitiminde katılım sor",
+        grantPermBtn: "Bildirim İzni Ver",
+        permGranted: "İzin Verildi",
+        permDenied: "Engellendi",
+        permPending: "Bekliyor",
+        permUnsupported: "Desteklenmiyor",
+        assistantTitle: "Yoklama Asistanı",
+        assistantSub: "Gerçek ders ve devamsızlık verilerini anlık analiz eder.",
+        assistantWelcome: "Merhaba! Aşağıdaki hızlı sorulardan birini seç veya ders/gün adı yazarak anlık analiz al.",
+        assistantPh: "Örn: Pazartesi gitmezsem ne olur?",
+        sendBtn: "Gönder",
+        sumHealth: "Genel Durum",
+        sumMissed: "Devamsızlık",
+        sumCritical: "Kritik Ders",
+        chips: [
+          { id: "skip", label: "Bu hafta hangi dersi ekebilirim?" },
+          { id: "critical", label: "Kritik derslerim?" },
+          { id: "summary", label: "Genel durum özeti" },
+          { id: "safest", label: "En güvenli dersim?" }
+        ],
+        tSaved: "Kaydedildi.",
+        tDeleted: "Silindi.",
+        tNeedName: "Lütfen ders adını girin.",
+        tAppliedAll: w => `Tüm dersler ${w} hf olarak güncellendi.`,
+        tExported: "Yedek indirildi.",
+        tImported: n => `${n} ders aktarıldı.`,
+        tInvalidFile: "Geçersiz JSON dosyası.",
+        tAbsReset: "Tüm devamsızlıklar sıfırlandı.",
+        tAllCleared: "Tüm program temizlendi.",
+        tLangSet: "Dil Türkçe olarak ayarlandı.",
+        tMissed: name => `${name}: +1 hf devamsızlık eklendi.`
+      },
+      ku: {
+        langName: "Kurdî (Kurmancî)",
+        addCourseBtn: "Ders Zêde Bike",
+        weeklySchedule: "Bernameya Heftane",
+        courseUnit: "Ders",
+        criticalUnit: "Krîtîk",
+        periodCol: "Dem",
+        am: "Berî Nîvro",
+        pm: "Piştî Nîvro",
+        amBreak: "Berî<br>Nîvro",
+        pmBreak: "Piştî<br>Nîvro",
+        weekdaysFull: ["Duşem", "Sêşem", "Çarşem", "Pêncşem", "În", "Şemî", "Yekşem"],
+        weekdaysShort: ["Duş", "Sêş", "Çar", "Pên", "În"],
+        focusCardHeader: "KARTA BALÊ (JI BO HÛRGULÎ BITIKÎNE)",
+        prev: "Berê",
+        next: "Pêş",
+        wk: "hf",
+        left: "Mayî",
+        critical: "Krîtîk",
+        limitFull: "Sînor Tijî",
+        noCoursesTitle: "Hêj ders nehatiye tomarkirin",
+        noCoursesSub: "Ji bişkoka '+ Ders Zêde Bike' an 'Bername' dersê zêde bike.",
+        navHome: "Amadebûn",
+        navImport: "Bername",
+        navAlerts: "Agahdarî",
+        navAssistant: "Alîkar",
+        detailModalHeader: "Hûrguliyên Dersê & Amadebûn",
+        edit: "Biguherîne",
+        delete: "Jê Bibe",
+        confirmDelete: "Tu piştrast î?",
+        close: "Bigire",
+        cancel: "Betal",
+        saveCourseBtn: "Tomar Bike",
+        newCourseTitle: "Dersa Nû Zêde Bike",
+        editCourseTitle: "Dersê Biguherîne",
+        labelCourseName: "Navê Dersê *",
+        labelDay: "Roj *",
+        labelPeriod: "Dem *",
+        labelInstructor: "Mamoste",
+        labelRoom: "Pol / Amfî",
+        labelMaxWeeks: "Mafê Neamadebûnê (hf)",
+        labelStartTime: "Saet (Vebijarkî)",
+        weekCirclesTitle: "Xelekên Hefteyê (Bitikîne)",
+        notePh: "Nîşe (mînak: Rapor, Destûr)",
+        plusOne: "+1 Neçûm",
+        minusOne: "-1 Vegerîne",
+        historyTitle: "Dîroka Neamadebûnê",
+        noLogs: "Hêj tomara neamadebûnê tune.",
+        defaultNote: "Neamadebûn",
+        settingsTitle: "Mîheng",
+        appearanceTheme: "Temaya Xuyangkirinê",
+        lightMode: "Moda Ronî",
+        darkMode: "Moda Tarî",
+        optAccent: "Rengê Balê",
+        optLimits: "Mafê Neamadebûnê",
+        optLanguage: "Ziman / Dil / Language",
+        optBackup: "Hilanîna Daneyan",
+        optBackupSub: "JSON derxîne / vegerîne",
+        optApiKey: "Mifteya Vision AI",
+        optReset: "Sifirkirina Serdemê",
+        optResetSub: "Neamadebûn an hemû bername",
+        backToSettings: "Vegere Mîhengan",
+        livePreview: "PÊŞDÎTINA ZINDÎ",
+        colors: { red: "Sor", blue: "Şîn", turquoise: "Turkuaz", gold: "Zêrîn", yellow: "Zer", green: "Kesk", pink: "Pembe", purple: "Mor" },
+        defaultLimitTitle: "Mafê Standard",
+        applyAll: "Li Hemûyan Bîne",
+        perCourseTitle: "Taybetkirina Li Gorî Dersê",
+        customBadge: "Taybet",
+        limitsSummary: (d, c) => c > 0 ? `Standard: ${d} hf • ${c} taybet` : `Standard: ${d} hf`,
+        langNote: "Tenê rûyê sepanê tê wergerandin. Navên ders, mamoste, pol û nîşeyan nayên guhertin.",
+        backupDesc: "Hemû bername, dîroka neamadebûnê û mîhengan wek peleke .json hilîne an vegerîne.",
+        exportJson: "Hilanînê Daxe (.json)",
+        importJson: "Ji Hilanînê Vegerîne (.json)",
+        apiKeyDesc: "Ji bo xwendina bernameyê ji kamera an galeriyê mifteya Google AI Studio binivîse.",
+        apiKeySaved: "Tomarkirî",
+        apiKeyOptional: "Vebijarkî",
+        save: "Tomar Bike",
+        clear: "Jê Bibe",
+        resetDesc: "Ji bo ewlehiyê di nava 5 çirkeyan de du caran bitikîne.",
+        resetAbsBtn: "Tenê Neamadebûnan Sifir Bike",
+        resetAbsConfirm: "Ji bo erêkirinê dîsa bitikîne",
+        clearAllBtn: "Hemû Dersan Paqij Bike",
+        clearAllConfirm: "Tu piştrast î? Dîsa bitikîne",
+        importTitle: "Bernameyê Bar Bike",
+        importSubtitle: "Wêneyê bi Gemini Vision AI bixwîne an nivîsa OBS pêve bike.",
+        modeVision: "Wêne Bixwîne (AI)",
+        modePaste: "Nivîsa OBS Pêve Bike",
+        takePhoto: "Bi Kamerayê Bikişîne",
+        chooseGallery: "Ji Galeriyê Hilbijêre",
+        visionHint: "Wêne bi Gemini Vision AI tê xwendin; navên ders û mamosteyan nayên guhertin.",
+        pasteHint: "Nivîsa OBS, Xeta Tîk (|) an JSON",
+        fillSample: "Mînak Tijî Bike",
+        parseTextBtn: "Dersan Ji Nivîsê Veqetîne",
+        scanningMsg: "Wêne bi Gemini Vision AI tê xwendin...",
+        parsedCoursesTitle: "Dersên Hatine Dîtin",
+        parsedCoursesSub: "Yên tu dixwazî hilbijêre û erê bike.",
+        addToSchedule: "Li Bernameyê Zêde Bike",
+        cameraTitle: "Bernameyê Bixwîne",
+        cameraGuideHint: "Bernameya dersan di hundirê çarçoveyê de bigire",
+        cameraStarting: "Kamera tê vekirin...",
+        cameraBlocked: "Gihîştina kamerayê nehat dayîn. Tu dikarî bi hilbijêrê pel/galeriyê bidomînî.",
+        cameraFallbackBtn: "Pel / Galeriyê Veke",
+        nextClassLabel: "Dersa Pêş",
+        noTimedClass: "Dersa bi saet nehat dîtin",
+        noTimedMeta: "Gava tu saetê li dersan zêde bikî, jimartina zindî dê li vir xuya bibe.",
+        todayCheckinTitle: "Dersên Îro",
+        noTodayClasses: "Îro ders tune.",
+        notifTitle: "Mîhengên Agahdariyê",
+        notifSub: "Destûra gerokê û bîranîn.",
+        remBeforeTitle: "Bîranîna Berî Dersê",
+        remBeforeSub: "15 dq berî dersê hişyar bike",
+        remAfterTitle: "Amadebûna Piştî Dersê",
+        remAfterSub: "Piştî dersê beşdarbûnê bipirse",
+        grantPermBtn: "Destûra Agahdariyê Bide",
+        permGranted: "Destûr Dayî",
+        permDenied: "Astengkirî",
+        permPending: "Li Bendê",
+        permUnsupported: "Nayê Piştgirîkirin",
+        assistantTitle: "Alîkarê Amadebûnê",
+        assistantSub: "Li gorî daneyên te yên rastîn analîza bilez dike.",
+        assistantWelcome: "Silav! Ji pirsên bilez yekê hilbijêre an navê roj/dersê binivîse.",
+        assistantPh: "Mînak: Heke Duşemê neçim çi dibe?",
+        sendBtn: "Bişîne",
+        sumHealth: "Rewşa Giştî",
+        sumMissed: "Neamadebûn",
+        sumCritical: "Dersa Krîtîk",
+        chips: [
+          { id: "skip", label: "Vê hefteyê ez kîjan dersê dikarim neçim?" },
+          { id: "critical", label: "Dersên min ên krîtîk?" },
+          { id: "summary", label: "Kurteya rewşa giştî" },
+          { id: "safest", label: "Dersa min a herî ewle?" }
+        ],
+        tSaved: "Hat tomarkirin.",
+        tDeleted: "Hat jêbirin.",
+        tNeedName: "Ji kerema xwe navê dersê binivîse.",
+        tAppliedAll: w => `Hemû ders bûn ${w} hf.`,
+        tExported: "Pel hat daxistin.",
+        tImported: n => `${n} ders hatin zêdekirin.`,
+        tInvalidFile: "Pelê JSON nederbasdar e.",
+        tAbsReset: "Hemû neamadebûn hatin sifirkirin.",
+        tAllCleared: "Hemû bername hat paqijkirin.",
+        tLangSet: "Ziman bû Kurdî (Kurmancî).",
+        tMissed: name => `${name}: +1 hf neamadebûn hat zêdekirin.`
+      },
+      en: {
+        langName: "English",
+        addCourseBtn: "Add Course",
+        weeklySchedule: "Weekly Schedule",
+        courseUnit: "Courses",
+        criticalUnit: "Critical",
+        periodCol: "Slot",
+        am: "Morning",
+        pm: "Afternoon",
+        amBreak: "Morn-<br>ing",
+        pmBreak: "After-<br>noon",
+        weekdaysFull: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        weekdaysShort: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+        focusCardHeader: "FOCUS CARD (TAP FOR DETAILS)",
+        prev: "Prev",
+        next: "Next",
+        wk: "wk",
+        left: "Left",
+        critical: "Critical",
+        limitFull: "Limit Reached",
+        noCoursesTitle: "No courses yet",
+        noCoursesSub: "Tap '+ Add Course' or use the Import tab to add your schedule.",
+        navHome: "Attendance",
+        navImport: "Import",
+        navAlerts: "Alerts",
+        navAssistant: "Assistant",
+        detailModalHeader: "Course Details & Attendance",
+        edit: "Edit",
+        delete: "Delete",
+        confirmDelete: "Sure?",
+        close: "Close",
+        cancel: "Cancel",
+        saveCourseBtn: "Save",
+        newCourseTitle: "Add New Course",
+        editCourseTitle: "Edit Course",
+        labelCourseName: "Course Name *",
+        labelDay: "Day *",
+        labelPeriod: "Slot *",
+        labelInstructor: "Instructor",
+        labelRoom: "Room / Hall",
+        labelMaxWeeks: "Absence Limit (wk)",
+        labelStartTime: "Time (Optional)",
+        weekCirclesTitle: "Week Circles (Tap to Toggle)",
+        notePh: "Optional note (e.g. Medical, Excused)",
+        plusOne: "+1 Absent",
+        minusOne: "-1 Undo",
+        historyTitle: "Absence History",
+        noLogs: "No absences recorded yet.",
+        defaultNote: "Absence",
+        settingsTitle: "Settings",
+        appearanceTheme: "Appearance Theme",
+        lightMode: "Light Mode",
+        darkMode: "Dark Mode",
+        optAccent: "Accent Color",
+        optLimits: "Absence Limits",
+        optLanguage: "Language / Dil / Ziman",
+        optBackup: "Data Backup",
+        optBackupSub: "Export / restore JSON",
+        optApiKey: "Vision AI Key",
+        optReset: "Term Reset",
+        optResetSub: "Reset absences or all courses",
+        backToSettings: "Back to Settings",
+        livePreview: "LIVE PREVIEW",
+        colors: { red: "Red", blue: "Blue", turquoise: "Turquoise", gold: "Gold", yellow: "Yellow", green: "Green", pink: "Pink", purple: "Purple" },
+        defaultLimitTitle: "Default Limit",
+        applyAll: "Apply to All",
+        perCourseTitle: "Per-Course Customization",
+        customBadge: "Custom",
+        limitsSummary: (d, c) => c > 0 ? `Default: ${d} wk • ${c} custom` : `Default: ${d} wk`,
+        langNote: "Only the app interface changes. Course names, instructors, rooms, and notes are never altered.",
+        backupDesc: "Export or restore your entire schedule, absence logs, and preferences in a single .json file.",
+        exportJson: "Export Backup (.json)",
+        importJson: "Restore Backup (.json)",
+        apiKeyDesc: "Save an optional Google AI Studio API key to scan timetable images via camera or gallery.",
+        apiKeySaved: "Saved",
+        apiKeyOptional: "Optional",
+        save: "Save",
+        clear: "Clear",
+        resetDesc: "For safety, tap twice within 5 seconds to confirm a reset action.",
+        resetAbsBtn: "Reset Only Absences",
+        resetAbsConfirm: "Tap again to confirm",
+        clearAllBtn: "Clear All Courses",
+        clearAllConfirm: "Are you sure? Tap again",
+        importTitle: "Import Schedule",
+        importSubtitle: "Scan a timetable with Gemini Vision AI or paste OBS text.",
+        modeVision: "Scan Image (AI)",
+        modePaste: "Paste OBS Text",
+        takePhoto: "Take Photo",
+        chooseGallery: "Choose Gallery",
+        visionHint: "Scanned via Gemini Vision AI; original course and instructor names are preserved.",
+        pasteHint: "OBS Text, Pipe-separated (|) or JSON",
+        fillSample: "Fill Sample",
+        parseTextBtn: "Parse Courses from Text",
+        scanningMsg: "Scanning image with Gemini Vision AI...",
+        parsedCoursesTitle: "Detected Courses",
+        parsedCoursesSub: "Select the courses you want to import.",
+        addToSchedule: "Add to Schedule",
+        cameraTitle: "Scan Schedule",
+        cameraGuideHint: "Align your timetable inside the frame",
+        cameraStarting: "Starting camera...",
+        cameraBlocked: "Camera access was unavailable or blocked. Continue with file / gallery picker.",
+        cameraFallbackBtn: "Open File / Gallery",
+        nextClassLabel: "Next Class",
+        noTimedClass: "No timed classes found",
+        noTimedMeta: "Add start times to your courses to see a live countdown here.",
+        todayCheckinTitle: "Today's Classes",
+        noTodayClasses: "No classes scheduled today.",
+        notifTitle: "Notification Preferences",
+        notifSub: "Browser permission and reminders.",
+        remBeforeTitle: "Pre-Class Reminder",
+        remBeforeSub: "Alert 15 min before class",
+        remAfterTitle: "Post-Class Check-in",
+        remAfterSub: "Ask attendance after class",
+        grantPermBtn: "Grant Notification Permission",
+        permGranted: "Granted",
+        permDenied: "Denied",
+        permPending: "Pending",
+        permUnsupported: "Unsupported",
+        assistantTitle: "Attendance Assistant",
+        assistantSub: "Instantly analyzes your real courses and remaining limits.",
+        assistantWelcome: "Hi! Tap a quick prompt below or type a day/course name for instant advice.",
+        assistantPh: "e.g. What if I skip Monday?",
+        sendBtn: "Send",
+        sumHealth: "Health",
+        sumMissed: "Absences",
+        sumCritical: "Critical",
+        chips: [
+          { id: "skip", label: "Which class can I skip this week?" },
+          { id: "critical", label: "My critical courses?" },
+          { id: "summary", label: "Overall summary" },
+          { id: "safest", label: "My safest course?" }
+        ],
+        tSaved: "Saved.",
+        tDeleted: "Deleted.",
+        tNeedName: "Please enter a course name.",
+        tAppliedAll: w => `All courses updated to ${w} wk.`,
+        tExported: "Backup downloaded.",
+        tImported: n => `${n} courses imported.`,
+        tInvalidFile: "Invalid JSON file.",
+        tAbsReset: "All absences reset.",
+        tAllCleared: "All courses cleared.",
+        tLangSet: "Language set to English.",
+        tMissed: name => `${name}: +1 wk absence added.`
+      }
+    };
+
+    // =========================================================================
+    // 3. STATE & STORAGE WITH LEGACY MIGRATION
+    // =========================================================================
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+    function readJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch { return fallback; }
+    }
+    function writeJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    function normalizeDay(val) {
+      if (typeof val === "number" && val >= 0 && val <= 4) return val;
+      const s = String(val || "").toLowerCase().trim();
+      if (/^(0|pzt|pazartesi|duş|duşem|mon|monday)/.test(s)) return 0;
+      if (/^(1|sal|salı|sêş|sêşem|tue|tuesday)/.test(s)) return 1;
+      if (/^(2|çar|çarşamba|çarşem|wed|wednesday)/.test(s)) return 2;
+      if (/^(3|per|perşembe|pên|pêncşem|thu|thursday)/.test(s)) return 3;
+      if (/^(4|cum|cuma|în|fri|friday)/.test(s)) return 4;
+      return 0;
+    }
+
+    function normalizeSlot(val, timeStr) {
+      const s = String(val || "").toLowerCase().trim();
+      if (s === "am" || /önce|berî|morn|sabah/.test(s)) return "am";
+      if (s === "pm" || /sonra|piştî|after|öğle/.test(s)) return "pm";
+      if (timeStr && /^\d{1,2}:\d{2}$/.test(timeStr)) {
+        return parseInt(timeStr.split(":")[0], 10) < 13 ? "am" : "pm";
+      }
+      return "am";
+    }
+
+    function migrateCourse(c, defLimit = 4) {
+      const time = typeof c.time === "string" ? c.time : (typeof c.startTime === "string" ? c.startTime : "");
+      const limit = Math.max(1, Math.min(12, parseInt(c.limit || c.maxWeeks || defLimit, 10) || defLimit));
+      let logs = Array.isArray(c.logs) ? c.logs : [];
+      if (!logs.length && typeof c.absences === "number" && c.absences > 0) {
+        logs = Array.from({ length: c.absences }, (_, i) => ({ id: `m_${Date.now()}_${i}`, date: formatTodayShort(), note: "" }));
+      }
+      return {
+        id: c.id || `c_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        name: String(c.name || "").trim(),
+        instructor: String(c.instructor || "").trim(),
+        room: String(c.room || "").trim(),
+        day: normalizeDay(c.day),
+        slot: normalizeSlot(c.slot || c.period, time),
+        time: time.trim(),
+        limit,
+        logs
+      };
+    }
+
+    const prefs = Object.assign({
+      theme: "dark",
+      accent: "red",
+      lang: "tr",
+      defaultLimit: 4,
+      remBefore: true,
+      remAfter: false
+    }, readJSON(STORAGE_KEYS.prefs, {}));
+
+    let courses = (() => {
+      const raw = readJSON(STORAGE_KEYS.courses, null);
+      if (Array.isArray(raw)) return raw.map(c => migrateCourse(c, prefs.defaultLimit)).filter(c => c.name);
+      return DEFAULT_COURSES.map(c => ({ ...c, logs: c.logs.map(l => ({ ...l })) }));
+    })();
+
+    let activeIndex = 0;
+    let activeTab = "home";
+    let detailCourseId = null;
+    let editingCourseId = null;
+    let deleteArmed = false;
+    let activeSubModal = null;
+    let resetArmState = { type: null, timer: null };
+    let importCandidates = [];
+    let cameraStream = null;
+    let cameraFacing = "environment";
+    let toastTimer = null;
+
+    const t = key => (I18N[prefs.lang] || I18N.tr)[key] ?? I18N.tr[key] ?? key;
+
+    function saveAll() {
+      writeJSON(STORAGE_KEYS.courses, courses);
+      writeJSON(STORAGE_KEYS.prefs, prefs);
+    }
+
+    function sortCourses() {
+      courses.sort((a, b) => a.day - b.day || (a.slot === b.slot ? 0 : a.slot === "am" ? -1 : 1) || (a.time || "").localeCompare(b.time || ""));
+    }
+
+    function formatTodayShort() {
+      const d = new Date();
+      return `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.${d.getFullYear()}`;
+    }
+
+    function getTodayWeekdayIdx() {
+      const jsDay = new Date().getDay(); // 0=Sun..6=Sat
+      return jsDay === 0 ? 6 : jsDay - 1; // 0=Mon..6=Sun
+    }
+
+    function showToast(msg) {
+      const banner = $("toastBanner");
+      const text = $("toastMessage");
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => banner.classList.remove("show"), 2400);
+    }
+
+    // =========================================================================
+    // 4. THEME (680ms DUAL-DIRECTION RADIAL WAVE) & 8-COLOR ACCENT
+    // =========================================================================
+    function applyAccent() {
+      if (prefs.accent === "orange") prefs.accent = "gold";
+      const a = ACCENTS.find(x => x.id === prefs.accent) || ACCENTS[0];
+      const r = document.documentElement.style;
+      r.setProperty("--accent", a.hex);
+      r.setProperty("--on-accent", a.on);
+      r.setProperty("--accent-glow", a.glow);
+      const valEl = $("optAccentVal");
+      if (valEl) valEl.textContent = t("colors")[a.id] || a.id;
+    }
+
+    function applyThemeClass() {
+      const isDark = prefs.theme === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      const meta = $("themeColorMeta");
+      if (meta) meta.setAttribute("content", isDark ? "#09090b" : "#f4f4f6");
+      $("btnThemeLight")?.classList.toggle("active", !isDark);
+      $("btnThemeDark")?.classList.toggle("active", isDark);
+    }
+
+    function setThemeWithWave(nextTheme, ev) {
+      if (prefs.theme === nextTheme) return;
+      prefs.theme = nextTheme;
+      saveAll();
+
+      if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        applyThemeClass();
+        return;
+      }
+
+      const rect = ev?.currentTarget?.getBoundingClientRect?.();
+      const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+      const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+      const transition = document.startViewTransition(() => applyThemeClass());
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`] },
+          { duration: 680, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+        );
+      }).catch(() => {});
+    }
+
+    // =========================================================================
+    // 5. I18N UI UPDATER
+    // =========================================================================
+    function applyLanguage() {
+      document.documentElement.lang = prefs.lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        const val = t(key);
+        if (typeof val === "string") el.textContent = val;
+      });
+
+      // Header live date
+      const todayIdx = getTodayWeekdayIdx();
+      const dayName = t("weekdaysFull")[todayIdx] || "";
+      $("headerDateText").textContent = `${formatTodayShort()} • ${dayName}`;
+
+      // Weekday column headers + today inverse monochrome highlight
+      const shorts = t("weekdaysShort");
+      for (let i = 0; i < 5; i++) {
+        const cell = $(`col-head-${i}`);
+        if (!cell) continue;
+        cell.textContent = shorts[i];
+        cell.classList.toggle("sched-day-today", i === todayIdx);
+      }
+
+      // Course form selects
+      const fDay = $("fDay");
+      if (fDay) {
+        const cur = fDay.value || "0";
+        fDay.innerHTML = t("weekdaysFull").slice(0, 5).map((d, i) => `<option value="${i}">${esc(d)}</option>`).join("");
+        fDay.value = cur;
+      }
+      const fSlot = $("fSlot");
+      if (fSlot) {
+        const cur = fSlot.value || "am";
+        fSlot.innerHTML = `<option value="am">${esc(t("am"))}</option><option value="pm">${esc(t("pm"))}</option>`;
+        fSlot.value = cur;
+      }
+
+      // Settings badges
+      $("optLangVal").textContent = t("langName");
+      applyAccent();
+      updateSettingsBadges();
+
+      // Assistant placeholder & chips
+      const aInput = $("assistantInput");
+      if (aInput) aInput.placeholder = t("assistantPh");
+      renderAssistantQuickChips();
+
+      // Re-render dynamic sections
+      renderHome();
+      renderNotifications();
+      renderAssistantSummary();
+      if (detailCourseId && !$("detailModal").classList.contains("hidden")) renderDetailModal();
+      if (activeSubModal && !$("settingsSubModal").classList.contains("hidden")) renderSettingsSubModal(activeSubModal);
+    }
+
+    function updateSettingsBadges() {
+      const customCount = courses.filter(c => c.limit !== prefs.defaultLimit).length;
+      $("optLimitsVal").textContent = t("limitsSummary")(prefs.defaultLimit, customCount);
+      const hasKey = Boolean((localStorage.getItem(STORAGE_KEYS.apiKey) || "").trim());
+      $("optApiKeyVal").textContent = hasKey ? t("apiKeySaved") : t("apiKeyOptional");
+    }
+
+    // =========================================================================
+    // 6. HOME TAB: WEEKLY SCHEDULE + SWIPEABLE FOCUS CARD
+    // =========================================================================
+    function renderHome() {
+      sortCourses();
+      if (activeIndex >= courses.length) activeIndex = Math.max(0, courses.length - 1);
+
+      const criticalCount = courses.filter(c => (c.limit - c.logs.length) <= 1).length;
+      $("statTotalBadge").textContent = `${courses.length} ${t("courseUnit")}`;
+      $("statCriticalBadge").textContent = `${criticalCount} ${t("criticalUnit")}`;
+
+      // Weekly Schedule Grid
+      const selectedCourse = courses[activeIndex] || null;
+      const slots = ["am", "pm"];
+      const gridHtml = slots.map(slot => {
+        const labelHtml = slot === "am" ? t("amBreak") : t("pmBreak");
+        const cells = [0, 1, 2, 3, 4].map(day => {
+          const dayCourses = courses.filter(c => c.day === day && c.slot === slot);
+          if (!dayCourses.length) {
+            return `<div class="sched-cell"><button type="button" class="sched-empty-btn" data-empty-day="${day}" data-empty-slot="${slot}" aria-label="Add">&ndash;</button></div>`;
+          }
+          const chips = dayCourses.map(c => {
+            const isSel = selectedCourse && selectedCourse.id === c.id;
+            return `<button type="button" class="sched-course-chip ${isSel ? "selected" : ""}" data-select-id="${esc(c.id)}"><span>${esc(c.name)}</span></button>`;
+          }).join("");
+          return `<div class="sched-cell">${chips}</div>`;
+        }).join("");
+        return `<div class="sched-slot-row"><div class="sched-slot-label">${labelHtml}</div>${cells}</div>`;
+      }).join("");
+      $("timetableGrid").innerHTML = gridHtml;
+
+      // Focus Card
+      const counter = $("deckCounter");
+      const content = $("focusCardContent");
+      const dots = $("deckDots");
+
+      if (!courses.length) {
+        counter.textContent = "0 / 0";
+        content.innerHTML = `<div style="text-align:center;padding:12px 4px;"><div style="font-size:14px;font-weight:800;">${esc(t("noCoursesTitle"))}</div><div class="muted" style="font-size:12px;margin-top:4px;">${esc(t("noCoursesSub"))}</div></div>`;
+        dots.innerHTML = "";
+        return;
+      }
+
+      const c = courses[activeIndex];
+      const used = c.logs.length;
+      const left = Math.max(0, c.limit - used);
+      const pct = Math.min(100, Math.round((used / c.limit) * 100));
+      const dayLabel = t("weekdaysFull")[c.day] || "";
+      const slotLabel = c.slot === "am" ? t("am") : t("pm");
+      const leftText = left === 0 ? t("limitFull") : `${t("left")}: ${left} ${t("wk")}`;
+      const metaParts = [c.instructor, c.room].filter(Boolean).join(" • ") || "—";
+
+      counter.textContent = `${activeIndex + 1} / ${courses.length}`;
+      content.innerHTML = `
+        <div class="focus-badges-row">
+          <div class="focus-badges-left">
+            <span class="accent-pill">${esc(dayLabel)}</span>
+            <span class="sub-pill">${esc(slotLabel)}</span>
+            ${c.time ? `<span class="sub-pill mono">${esc(c.time)}</span>` : ""}
+          </div>
+          <span class="sub-pill" style="${left <= 1 ? "border-color:var(--danger);color:var(--danger);" : ""}">${esc(leftText)}</span>
+        </div>
+        <h3 class="focus-title">${esc(c.name)}</h3>
+        <div class="focus-meta-row">
+          <span class="truncate">${esc(metaParts)}</span>
+          <span class="mono" style="font-weight:800;flex-shrink:0;">${used}/${c.limit} ${esc(t("wk"))}</span>
+        </div>
+        <div class="focus-progress-track">
+          <div class="focus-progress-fill" style="width:${pct}%;"></div>
+        </div>
+      `;
+
+      dots.innerHTML = courses.map((_, i) => `<span class="deck-dot ${i === activeIndex ? "active" : ""}"></span>`).join("");
+    }
+
+    function stepDeck(delta) {
+      if (courses.length < 2) return;
+      activeIndex = (activeIndex + delta + courses.length) % courses.length;
+      renderHome();
+    }
+
+    // Smooth Passive Touch Swipe on Focus Card
+    function initFocusSwipe() {
+      const card = $("focusCard");
+      let startX = 0, startY = 0, dx = 0, tracking = false, horizontal = null;
+
+      card.addEventListener("touchstart", e => {
+        if (courses.length < 2) return;
+        const p = e.touches[0];
+        startX = p.clientX; startY = p.clientY; dx = 0; tracking = true; horizontal = null;
+        card.classList.add("dragging");
+      }, { passive: true });
+
+      card.addEventListener("touchmove", e => {
+        if (!tracking) return;
+        const p = e.touches[0];
+        const mx = p.clientX - startX;
+        const my = p.clientY - startY;
+        if (horizontal === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
+          horizontal = Math.abs(mx) > Math.abs(my);
+        }
+        if (!horizontal) return;
+        dx = mx;
+        card.style.transform = `translate3d(${dx * 0.55}px, -2px, 0) rotate(${dx * 0.015}deg)`;
+      }, { passive: true });
+
+      const finish = () => {
+        if (!tracking) return;
+        tracking = false;
+        card.classList.remove("dragging");
+        card.style.transform = "";
+        if (horizontal && Math.abs(dx) > 48) {
+          stepDeck(dx < 0 ? 1 : -1);
+          card.dataset.justSwiped = "1";
+          setTimeout(() => { delete card.dataset.justSwiped; }, 220);
+        }
+      };
+      card.addEventListener("touchend", finish, { passive: true });
+      card.addEventListener("touchcancel", finish, { passive: true });
+
+      card.addEventListener("click", () => {
+        if (card.dataset.justSwiped || !courses.length) return;
+        openDetailModal(courses[activeIndex].id);
+      });
+    }
+
+    // =========================================================================
+    // 7. COURSE DETAIL MODAL (#detailModal)
+    // =========================================================================
+    function openDetailModal(courseId) {
+      detailCourseId = courseId;
+      deleteArmed = false;
+      $("btnDetailDelete").textContent = t("delete");
+      renderDetailModal();
+      const m = $("detailModal");
+      m.classList.remove("hidden");
+      m.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDetailModal() {
+      const m = $("detailModal");
+      m.classList.add("hidden");
+      m.setAttribute("aria-hidden", "true");
+      detailCourseId = null;
+      deleteArmed = false;
+    }
+
+    function renderDetailModal() {
+      const c = courses.find(x => x.id === detailCourseId);
+      if (!c) return closeDetailModal();
+      const used = c.logs.length;
+      const left = Math.max(0, c.limit - used);
+      const dayLabel = t("weekdaysFull")[c.day] || "";
+      const slotLabel = c.slot === "am" ? t("am") : t("pm");
+
+      const circles = Array.from({ length: c.limit }, (_, i) => {
+        const isUsed = i < used;
+        return `<button type="button" class="week-circle ${isUsed ? "used" : ""}" data-week-idx="${i}">${i + 1}</button>`;
+      }).join("");
+
+      const logsHtml = c.logs.length
+        ? c.logs.map((l, idx) => `
+          <div class="row-between" style="background:var(--surface-sub);border:1px solid var(--border);border-radius:12px;padding:8px 12px;">
+            <div style="min-width:0;">
+              <div style="font-size:12px;font-weight:700;" class="truncate">${esc(l.note || t("defaultNote"))}</div>
+              <div class="muted mono" style="font-size:10px;">${idx + 1}. ${esc(t("wk"))} • ${esc(l.date)}</div>
+            </div>
+            <button type="button" data-del-log="${esc(l.id)}" class="icon-circle-btn" style="width:28px;height:28px;color:var(--danger);" aria-label="Delete log">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>
+        `).join("")
+        : `<div class="muted" style="font-size:12px;text-align:center;padding:10px 0;">${esc(t("noLogs"))}</div>`;
+
+      $("detailModalBody").innerHTML = `
+        <div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="accent-pill">${esc(dayLabel)}</span>
+            <span class="sub-pill">${esc(slotLabel)}</span>
+            ${c.time ? `<span class="sub-pill mono">${esc(c.time)}</span>` : ""}
+            <span class="sub-pill">${esc(t("left"))}: ${left} ${esc(t("wk"))}</span>
+          </div>
+          <h3 style="margin:0 0 4px;font-size:17px;font-weight:900;">${esc(c.name)}</h3>
+          <div class="muted" style="font-size:12px;">${esc([c.instructor, c.room].filter(Boolean).join(" • ") || "—")}</div>
+        </div>
+
+        <div class="stack-sm">
+          <div class="row-between">
+            <span class="field-label" style="margin:0;">${esc(t("weekCirclesTitle"))}</span>
+            <span class="mono" style="font-size:12px;font-weight:800;">${used} / ${c.limit} ${esc(t("wk"))}</span>
+          </div>
+          <div class="week-circles">${circles}</div>
+        </div>
+
+        <div class="stack-sm">
+          <input id="detailNoteInput" type="text" class="input-ctrl" placeholder="${esc(t("notePh"))}" />
+          <div class="grid-2">
+            <button id="btnDetailMinus" type="button" class="btn-ghost">${esc(t("minusOne"))}</button>
+            <button id="btnDetailPlus" type="button" class="btn-solid">${esc(t("plusOne"))}</button>
+          </div>
+        </div>
+
+        <div class="stack-sm">
+          <div class="field-label" style="margin:0;">${esc(t("historyTitle"))}</div>
+          <div class="stack-sm">${logsHtml}</div>
+        </div>
+      `;
+
+      $("btnDetailPlus")?.addEventListener("click", () => {
+        const note = ($("detailNoteInput")?.value || "").trim();
+        c.logs.push({ id: `l_${Date.now()}`, date: formatTodayShort(), note });
+        saveAll(); renderDetailModal(); renderHome(); renderNotifications(); renderAssistantSummary();
+      });
+
+      $("btnDetailMinus")?.addEventListener("click", () => {
+        if (!c.logs.length) return;
+        c.logs.pop();
+        saveAll(); renderDetailModal(); renderHome(); renderNotifications(); renderAssistantSummary();
+      });
+    }
+
+    // =========================================================================
+    // 8. ADD / EDIT COURSE MODAL (#courseFormModal)
+    // =========================================================================
+    function openCourseForm(course = null, presetDay = null, presetSlot = null) {
+      editingCourseId = course ? course.id : null;
+      $("courseFormTitle").textContent = course ? t("editCourseTitle") : t("newCourseTitle");
+      $("fName").value = course ? course.name : "";
+      $("fInstructor").value = course ? course.instructor : "";
+      $("fRoom").value = course ? course.room : "";
+      $("fDay").value = String(course ? course.day : (presetDay ?? 0));
+      $("fSlot").value = course ? course.slot : (presetSlot ?? "am");
+      $("fLimit").value = String(course ? course.limit : prefs.defaultLimit);
+      $("fTime").value = course ? course.time : "";
+      const m = $("courseFormModal");
+      m.classList.remove("hidden");
+      m.setAttribute("aria-hidden", "false");
+    }
+
+    function closeCourseForm() {
+      const m = $("courseFormModal");
+      m.classList.add("hidden");
+      m.setAttribute("aria-hidden", "true");
+      editingCourseId = null;
+    }
+
+    function saveCourseForm() {
+      const name = $("fName").value.trim();
+      if (!name) return showToast(t("tNeedName"));
+      const data = {
+        name,
+        instructor: $("fInstructor").value.trim(),
+        room: $("fRoom").value.trim(),
+        day: parseInt($("fDay").value, 10) || 0,
+        slot: $("fSlot").value === "pm" ? "pm" : "am",
+        limit: Math.max(1, Math.min(12, parseInt($("fLimit").value, 10) || prefs.defaultLimit)),
+        time: $("fTime").value.trim()
+      };
+
+      if (editingCourseId) {
+        const idx = courses.findIndex(c => c.id === editingCourseId);
+        if (idx >= 0) courses[idx] = { ...courses[idx], ...data };
+      } else {
+        const created = { id: `c_${Date.now()}`, ...data, logs: [] };
+        courses.push(created);
+        sortCourses();
+        activeIndex = Math.max(0, courses.findIndex(c => c.id === created.id));
+      }
+
+      saveAll();
+      closeCourseForm();
+      renderHome();
+      renderNotifications();
+      renderAssistantSummary();
+      updateSettingsBadges();
+      showToast(t("tSaved"));
+    }
+
+    // =========================================================================
+    // 9. SETTINGS MODAL & SPRING-ANIMATED FOCUS-CARD SUB-MODALS
+    // =========================================================================
+    function openSettingsModal() {
+      updateSettingsBadges();
+      const m = $("settingsModal");
+      m.classList.remove("hidden");
+      m.setAttribute("aria-hidden", "false");
+    }
+    function closeSettingsModal() {
+      const m = $("settingsModal");
+      m.classList.add("hidden");
+      m.setAttribute("aria-hidden", "true");
+    }
+
+    function openSettingsSubModal(type) {
+      activeSubModal = type;
+      renderSettingsSubModal(type);
+      const m = $("settingsSubModal");
+      m.classList.remove("hidden");
+      m.setAttribute("aria-hidden", "false");
+    }
+    function closeSettingsSubModal() {
+      const m = $("settingsSubModal");
+      m.classList.add("hidden");
+      m.setAttribute("aria-hidden", "true");
+      activeSubModal = null;
+      clearResetArm();
+    }
+
+    function clearResetArm() {
+      clearTimeout(resetArmState.timer);
+      resetArmState = { type: null, timer: null };
+    }
+
+    function renderSettingsSubModal(type) {
+      const titleEl = $("subModalTitle");
+      const body = $("subModalBody");
+      const titles = {
+        accent: t("optAccent"),
+        limits: t("optLimits"),
+        language: t("optLanguage"),
+        backup: t("optBackup"),
+        apikey: t("optApiKey"),
+        reset: t("optReset")
+      };
+      titleEl.textContent = titles[type] || "";
+
+      if (type === "accent") {
+        const sample = courses[activeIndex] || courses[0] || DEFAULT_COURSES[0];
+        const swatches = ACCENTS.map(a => `
+          <button type="button" class="swatch-btn ${prefs.accent === a.id ? "active" : ""}" data-pick-accent="${a.id}">
+            <span class="swatch-dot" style="background:${a.hex};color:${a.on};">
+              ${prefs.accent === a.id ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}
+            </span>
+            <span>${esc(t("colors")[a.id])}</span>
+          </button>
+        `).join("");
+
+        body.innerHTML = `
+          <div style="background:var(--surface-sub);border:1px solid var(--border);border-radius:18px;padding:14px;">
+            <div style="display:flex;align-items:center;gap:6px;font-size:10px;font-weight:800;margin-bottom:8px;" class="muted">
+              <span class="accent-dot"></span> ${esc(t("livePreview"))}
+            </div>
+            <div class="row-between" style="margin-bottom:8px;">
+              <span class="accent-pill">${esc(t("weekdaysFull")[sample.day])}</span>
+              <span class="sub-pill">${esc(t("left"))}: ${Math.max(0, sample.limit - sample.logs.length)} ${esc(t("wk"))}</span>
+            </div>
+            <div style="font-size:13px;font-weight:900;margin-bottom:8px;" class="truncate">${esc(sample.name)}</div>
+            <div class="focus-progress-track"><div class="focus-progress-fill" style="width:55%;"></div></div>
+          </div>
+          <div class="swatch-grid">${swatches}</div>
+        `;
+      } else if (type === "limits") {
+        const defBtns = [2, 3, 4, 5, 6].map(n => `
+          <button type="button" data-def-limit="${n}" class="btn-ghost" style="padding:8px;${prefs.defaultLimit === n ? "background:var(--inv-bg);color:var(--inv-fg);border-color:transparent;" : ""}">${n} ${esc(t("wk"))}</button>
+        `).join("");
+        const rows = courses.map(c => {
+          const isCustom = c.limit !== prefs.defaultLimit;
+          return `
+            <div class="row-between" style="background:var(--surface-sub);border:1px solid var(--border);border-radius:14px;padding:10px 12px;">
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:12px;font-weight:800;" class="truncate">${esc(c.name)}</div>
+                ${isCustom ? `<span class="accent-pill" style="font-size:9px;padding:1px 7px;">${esc(t("customBadge"))}</span>` : ""}
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                <button type="button" class="step-btn" data-limit-step="-1" data-course-id="${esc(c.id)}">&minus;</button>
+                <span class="mono" style="font-size:12px;font-weight:800;min-width:34px;text-align:center;">${c.limit} ${esc(t("wk"))}</span>
+                <button type="button" class="step-btn" data-limit-step="1" data-course-id="${esc(c.id)}">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        body.innerHTML = `
+          <div class="stack-sm">
+            <div class="row-between">
+              <span class="field-label" style="margin:0;">${esc(t("defaultLimitTitle"))}</span>
+              <button id="btnApplyAllLimit" type="button" style="font-size:11px;font-weight:800;text-decoration:underline;">${esc(t("applyAll"))}</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;">${defBtns}</div>
+          </div>
+          <div class="stack-sm">
+            <span class="field-label" style="margin:0;">${esc(t("perCourseTitle"))}</span>
+            <div class="stack-sm" style="max-height:240px;overflow-y:auto;">${rows}</div>
+          </div>
+        `;
+      } else if (type === "language") {
+        const langs = [
+          { code: "tr", title: "Türkçe", sub: "Türkiye Türkçesi" },
+          { code: "ku", title: "Kurdî (Kurmancî)", sub: "Kürtçe • Kurmancî" },
+          { code: "en", title: "English", sub: "English Interface" }
+        ];
+        body.innerHTML = `
+          <p class="muted" style="font-size:11.5px;margin:0;line-height:1.45;">${esc(t("langNote"))}</p>
+          <div class="stack-sm">
+            ${langs.map(l => `
+              <button type="button" class="settings-row" data-pick-lang="${l.code}" style="${prefs.lang === l.code ? "border-color:var(--text);background:var(--surface);" : ""}">
+                <div>
+                  <div style="font-size:13px;font-weight:800;">${l.title}</div>
+                  <div class="muted" style="font-size:11px;">${l.sub}</div>
+                </div>
+                ${prefs.lang === l.code ? `<span class="accent-dot" style="width:10px;height:10px;"></span>` : ""}
+              </button>
+            `).join("")}
+          </div>
+        `;
+      } else if (type === "backup") {
+        body.innerHTML = `
+          <p class="muted" style="font-size:12px;margin:0;line-height:1.5;">${esc(t("backupDesc"))}</p>
+          <div class="stack-sm">
+            <button id="btnExportJson" type="button" class="btn-solid" style="width:100%;">${esc(t("exportJson"))}</button>
+            <button id="btnImportJson" type="button" class="btn-ghost" style="width:100%;">${esc(t("importJson"))}</button>
+          </div>
+        `;
+      } else if (type === "apikey") {
+        const curKey = localStorage.getItem(STORAGE_KEYS.apiKey) || "";
+        body.innerHTML = `
+          <p class="muted" style="font-size:12px;margin:0;line-height:1.5;">${esc(t("apiKeyDesc"))}</p>
+          <input id="apiKeyInput" type="password" class="input-ctrl mono" placeholder="AIza..." value="${esc(curKey)}" />
+          <div class="grid-2">
+            <button id="btnClearApiKey" type="button" class="btn-ghost">${esc(t("clear"))}</button>
+            <button id="btnSaveApiKey" type="button" class="btn-solid">${esc(t("save"))}</button>
+          </div>
+        `;
+      } else if (type === "reset") {
+        body.innerHTML = `
+          <p class="muted" style="font-size:12px;margin:0;line-height:1.5;">${esc(t("resetDesc"))}</p>
+          <div class="stack-sm">
+            <button id="btnResetAbsences" type="button" class="btn-ghost" style="width:100%;">${esc(resetArmState.type === "abs" ? t("resetAbsConfirm") : t("resetAbsBtn"))}</button>
+            <button id="btnClearAllCourses" type="button" class="btn-danger" style="width:100%;">${esc(resetArmState.type === "all" ? t("clearAllConfirm") : t("clearAllBtn"))}</button>
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 10. LIVE CAMERA VIEWFINDER, VISION AI & OBS OFFLINE PARSER
+    // =========================================================================
+    function stopCameraStream() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(tr => { try { tr.stop(); } catch {} });
+        cameraStream = null;
+      }
+      const v = $("cameraVideo");
+      if (v) v.srcObject = null;
+    }
+
+    function closeCameraModal() {
+      stopCameraStream();
+      const m = $("cameraModal");
+      m.classList.add("hidden");
+      m.setAttribute("aria-hidden", "true");
+    }
+
+    async function startCamera() {
+      stopCameraStream();
+      const overlay = $("cameraStatusOverlay");
+      const statusText = $("cameraStatusText");
+      const fbBtn = $("btnCameraOverlayFallback");
+      statusText.textContent = t("cameraStarting");
+      fbBtn.classList.add("hidden");
+      overlay.classList.remove("hidden");
+
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+        statusText.textContent = t("cameraBlocked");
+        fbBtn.classList.remove("hidden");
+        return;
+      }
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: cameraFacing }, width: { ideal: 1600 }, height: { ideal: 1200 } },
+          audio: false
+        });
+        const v = $("cameraVideo");
+        v.srcObject = cameraStream;
+        await v.play().catch(() => {});
+        overlay.classList.add("hidden");
+      } catch {
+        statusText.textContent = t("cameraBlocked");
+        fbBtn.classList.remove("hidden");
+      }
+    }
+
+    function openCameraModal() {
+      cameraFacing = "environment";
+      const m = $("cameraModal");
+      m.classList.remove("hidden");
+      m.setAttribute("aria-hidden", "false");
+      startCamera();
+    }
+
+    function downscaleToJpegBase64(source, srcW, srcH, maxW = 1400, quality = 0.82) {
+      const scale = srcW > maxW ? maxW / srcW : 1;
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(srcW * scale);
+      canvas.height = Math.round(srcH * scale);
+      canvas.getContext("2d").drawImage(source, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL("image/jpeg", quality).split(",")[1];
+    }
+
+    function captureCameraFrame() {
+      const v = $("cameraVideo");
+      if (!v || !cameraStream || !v.videoWidth) {
+        closeCameraModal();
+        $("galleryFileInput").click();
+        return;
+      }
+      const b64 = downscaleToJpegBase64(v, v.videoWidth, v.videoHeight, 1400, 0.82);
+      closeCameraModal();
+      if (b64) runVisionScan(b64);
+    }
+
+    function handleImageFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const b64 = downscaleToJpegBase64(img, img.width, img.height, 1400, 0.82);
+          runVisionScan(b64);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function runVisionScan(base64Data) {
+      $("scanLoadingBox").classList.remove("hidden");
+      $("importPreviewBox").classList.add("hidden");
+      try {
+        const apiKey = (localStorage.getItem(STORAGE_KEYS.apiKey) || "").trim();
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const prompt = `Extract all weekly courses from this timetable image as a JSON array.
+Rules:
+1. Preserve exact original course name, instructor, and room text verbatim (NEVER translate).
+2. day: integer 0 (Monday) to 4 (Friday).
+3. slot: "am" if before 13:00, else "pm".
+4. time: "HH:MM" if visible, else "".`;
+
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: prompt }, { inlineData: { mimeType: "image/jpeg", data: base64Data } }] }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              responseSchema: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    name: { type: "STRING" },
+                    instructor: { type: "STRING" },
+                    room: { type: "STRING" },
+                    day: { type: "INTEGER" },
+                    slot: { type: "STRING" },
+                    time: { type: "STRING" }
+                  },
+                  required: ["name", "day", "slot"]
+                }
+              }
+            }
+          })
+        });
+        if (!resp.ok) throw new Error(`API ${resp.status}`);
+        const json = await resp.json();
+        const txt = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+        const arr = JSON.parse(txt || "[]");
+        if (!Array.isArray(arr) || !arr.length) throw new Error("No courses detected");
+        importCandidates = arr.map(c => ({ ...migrateCourse(c, prefs.defaultLimit), selected: true }));
+        renderImportPreview();
+      } catch (err) {
+        showToast(err.message || "Scan failed");
+      } finally {
+        $("scanLoadingBox").classList.add("hidden");
+      }
+    }
+
+    function parseSmartText(raw) {
+      const text = raw.trim();
+      if (!text) return [];
+      if (text.startsWith("[") || text.startsWith("{")) {
+        try {
+          const parsed = JSON.parse(text);
+          const list = Array.isArray(parsed) ? parsed : parsed.courses;
+          if (Array.isArray(list)) return list.map(c => ({ ...migrateCourse(c, prefs.defaultLimit), selected: true })).filter(c => c.name);
+        } catch {}
+      }
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const out = [];
+      const dayRx = /(pazartesi|pzt|salı|sal|çarşamba|çar|perşembe|per|cuma|cum|duşem|duş|sêşem|sêş|çarşem|pêncşem|pên|în|monday|mon|tuesday|tue|wednesday|wed|thursday|thu|friday|fri)/i;
+      const timeRx = /\b([01]?\d|2[0-3]):[0-5]\d\b/;
+
+      for (const line of lines) {
+        const dm = line.match(dayRx);
+        if (!dm) continue;
+        const day = normalizeDay(dm[1]);
+        const tm = line.match(timeRx);
+        const time = tm ? tm[0].padStart(5, "0") : "";
+        let rest = line.replace(dayRx, "").replace(timeRx, "").trim();
+        const parts = rest.split("|").map(p => p.trim()).filter(Boolean);
+        const name = parts[0] || rest;
+        if (!name) continue;
+        out.push({
+          ...migrateCourse({ name, instructor: parts[1] || "", room: parts[2] || "", day, slot: normalizeSlot(line, time), time }, prefs.defaultLimit),
+          selected: true
+        });
+      }
+      return out;
+    }
+
+    function renderImportPreview() {
+      const box = $("importPreviewBox");
+      if (!importCandidates.length) return box.classList.add("hidden");
+      box.classList.remove("hidden");
+      const count = importCandidates.filter(c => c.selected).length;
+      $("importSelectedCount").textContent = `${count} / ${importCandidates.length}`;
+      $("importPreviewList").innerHTML = importCandidates.map((c, i) => `
+        <label class="row-between" style="background:var(--surface-sub);border:1px solid var(--border);border-radius:12px;padding:10px 12px;cursor:pointer;">
+          <div style="min-width:0;">
+            <div style="font-size:12px;font-weight:800;" class="truncate">${esc(c.name)}</div>
+            <div class="muted" style="font-size:10.5px;">${esc(t("weekdaysShort")[c.day])} • ${esc(c.slot === "am" ? t("am") : t("pm"))}${c.time ? ` • ${esc(c.time)}` : ""}</div>
+          </div>
+          <input type="checkbox" data-cand-idx="${i}" ${c.selected ? "checked" : ""} style="width:16px;height:16px;accent-color:var(--accent);" />
+        </label>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 11. NOTIFICATIONS TAB (LIVE COUNTDOWN + TODAY LIST + TOGGLES)
+    // =========================================================================
+    function getNextTimedClass() {
+      const timed = courses.filter(c => /^\d{1,2}:\d{2}$/.test(c.time));
+      if (!timed.length) return null;
+      const now = new Date();
+      const todayIdx = getTodayWeekdayIdx();
+      let best = null;
+
+      for (const c of timed) {
+        const [hh, mm] = c.time.split(":").map(Number);
+        let diffDays = (c.day - todayIdx + 7) % 7;
+        const target = new Date(now);
+        target.setDate(now.getDate() + diffDays);
+        target.setHours(hh, mm, 0, 0);
+        if (target <= now) target.setDate(target.getDate() + 7);
+        const diffMs = target - now;
+        if (!best || diffMs < best.diffMs) best = { course: c, diffMs };
+      }
+      return best;
+    }
+
+    function updateCountdown() {
+      const next = getNextTimedClass();
+      if (!next) {
+        $("nextClassCountdown").textContent = "--:--:--";
+        $("nextClassTitle").textContent = t("noTimedClass");
+        $("nextClassMeta").textContent = t("noTimedMeta");
+        return;
+      }
+      const totalSec = Math.max(0, Math.floor(next.diffMs / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      $("nextClassCountdown").textContent = `${h}:${m}:${s}`;
+      $("nextClassTitle").textContent = next.course.name;
+      $("nextClassMeta").textContent = `${t("weekdaysFull")[next.course.day]} • ${next.course.time}${next.course.room ? ` • ${next.course.room}` : ""}`;
+    }
+
+    function renderNotifications() {
+      updateCountdown();
+      const todayIdx = getTodayWeekdayIdx();
+      $("todayDayBadge").textContent = t("weekdaysFull")[todayIdx] || "";
+      const todayCourses = courses.filter(c => c.day === todayIdx);
+      $("todayScheduleList").innerHTML = todayCourses.length
+        ? todayCourses.map(c => `
+          <div class="row-between" style="background:var(--surface-sub);border:1px solid var(--border);border-radius:14px;padding:10px 12px;">
+            <div style="min-width:0;">
+              <div style="font-size:12px;font-weight:800;" class="truncate">${esc(c.name)}</div>
+              <div class="muted mono" style="font-size:10.5px;">${esc(c.time || (c.slot === "am" ? t("am") : t("pm")))} • ${c.logs.length}/${c.limit} ${esc(t("wk"))}</div>
+            </div>
+            <button type="button" class="btn-ghost" style="padding:6px 10px;font-size:11px;" data-quick-miss="${esc(c.id)}">${esc(t("plusOne"))}</button>
+          </div>
+        `).join("")
+        : `<div class="muted" style="font-size:12px;text-align:center;padding:8px 0;">${esc(t("noTodayClasses"))}</div>`;
+
+      $("toggleRemBefore").classList.toggle("on", !!prefs.remBefore);
+      $("toggleRemAfter").classList.toggle("on", !!prefs.remAfter);
+
+      const badge = $("notifPermBadge");
+      if (!("Notification" in window)) badge.textContent = t("permUnsupported");
+      else if (Notification.permission === "granted") badge.textContent = t("permGranted");
+      else if (Notification.permission === "denied") badge.textContent = t("permDenied");
+      else badge.textContent = t("permPending");
+    }
+
+    // =========================================================================
+    // 12. SMART ASSISTANT TAB (OFFLINE DYNAMIC ANALYZER IN TR / KU / EN)
+    // =========================================================================
+    function renderAssistantSummary() {
+      const totalLimit = courses.reduce((s, c) => s + c.limit, 0) || 1;
+      const totalUsed = courses.reduce((s, c) => s + c.logs.length, 0);
+      const crit = courses.filter(c => (c.limit - c.logs.length) <= 1).length;
+      const health = Math.max(0, Math.round(((totalLimit - totalUsed) / totalLimit) * 100));
+
+      $("assistantSummaryCards").innerHTML = `
+        <div class="card-box" style="padding:10px;text-align:center;">
+          <div class="muted" style="font-size:10px;font-weight:700;">${esc(t("sumHealth"))}</div>
+          <div style="font-size:16px;font-weight:900;margin-top:2px;">%${health}</div>
+        </div>
+        <div class="card-box" style="padding:10px;text-align:center;">
+          <div class="muted" style="font-size:10px;font-weight:700;">${esc(t("sumMissed"))}</div>
+          <div style="font-size:16px;font-weight:900;margin-top:2px;">${totalUsed} ${esc(t("wk"))}</div>
+        </div>
+        <div class="card-box" style="padding:10px;text-align:center;">
+          <div class="muted" style="font-size:10px;font-weight:700;">${esc(t("sumCritical"))}</div>
+          <div style="font-size:16px;font-weight:900;margin-top:2px;${crit > 0 ? "color:var(--danger);" : ""}">${crit}</div>
+        </div>
+      `;
+    }
+
+    function renderAssistantQuickChips() {
+      $("assistantQuickChips").innerHTML = t("chips").map(ch =>
+        `<button type="button" class="sub-pill" style="padding:6px 10px;cursor:pointer;" data-chip-id="${ch.id}">${esc(ch.label)}</button>`
+      ).join("");
+    }
+
+    function appendChat(role, text) {
+      const box = $("assistantChatBox");
+      const isUser = role === "user";
+      const div = document.createElement("div");
+      div.style.cssText = isUser
+        ? "align-self:flex-end;background:var(--inv-bg);color:var(--inv-fg);padding:9px 12px;border-radius:14px 14px 4px 14px;max-width:85%;font-weight:600;line-height:1.4;"
+        : "align-self:flex-start;background:var(--surface-sub);border:1px solid var(--border);padding:9px 12px;border-radius:14px 14px 14px 4px;max-width:90%;line-height:1.45;white-space:pre-line;";
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function analyzeQuery(query, chipId = null) {
+      const q = (query || "").toLowerCase();
+      const lang = prefs.lang;
+      if (!courses.length) return t("noCoursesTitle");
+
+      const sortedByLeft = [...courses].sort((a, b) => (b.limit - b.logs.length) - (a.limit - a.logs.length));
+      const criticals = courses.filter(c => (c.limit - c.logs.length) <= 1);
+
+      if (chipId === "critical" || /kritik|krîtîk|critical|risk/.test(q)) {
+        if (!criticals.length) {
+          return lang === "en" ? "Great news! You have no critical courses right now."
+            : lang === "ku" ? "Nûçeya baş! Niha tu dersa te ya krîtîk tune."
+            : "Harika! Şu an kritik sınırda olan hiçbir dersin yok.";
+        }
+        return criticals.map(c => `• ${c.name} (${c.logs.length}/${c.limit} ${t("wk")})`).join("\n");
+      }
+
+      if (chipId === "skip" || chipId === "safest" || /ekebilir|skip|güvenli|ewle|neçim|safe/.test(q)) {
+        const top = sortedByLeft.slice(0, 3);
+        const lines = top.map(c => `• ${c.name}: ${c.limit - c.logs.length} ${t("wk")} ${t("left")}`).join("\n");
+        const head = lang === "en" ? "Most flexible courses right now:"
+          : lang === "ku" ? "Dersên herî ewle yên niha:"
+          : "Şu an en rahat olan derslerin:";
+        return `${head}\n${lines}`;
+      }
+
+      // Check specific weekday mention
+      for (let i = 0; i < 5; i++) {
+        const names = [I18N.tr.weekdaysFull[i], I18N.ku.weekdaysFull[i], I18N.en.weekdaysFull[i]].map(s => s.toLowerCase());
+        if (names.some(n => q.includes(n))) {
+          const dayList = courses.filter(c => c.day === i);
+          if (!dayList.length) return `${t("weekdaysFull")[i]}: ${t("noTodayClasses")}`;
+          return `${t("weekdaysFull")[i]}:\n` + dayList.map(c => `• ${c.name} (${c.logs.length}/${c.limit} ${t("wk")})`).join("\n");
+        }
+      }
+
+      // Default overall summary
+      const totalUsed = courses.reduce((s, c) => s + c.logs.length, 0);
+      const totalLimit = courses.reduce((s, c) => s + c.limit, 0);
+      return lang === "en"
+        ? `You have ${courses.length} courses (${totalUsed}/${totalLimit} wk used, ${criticals.length} critical). Safest: ${sortedByLeft[0].name}.`
+        : lang === "ku"
+        ? `${courses.length} dersên te hene (${totalUsed}/${totalLimit} hf, ${criticals.length} krîtîk). Ya herî ewle: ${sortedByLeft[0].name}.`
+        : `Toplam ${courses.length} dersin var (${totalUsed}/${totalLimit} hf kullanıldı, ${criticals.length} kritik). En güvenli dersin: ${sortedByLeft[0].name}.`;
+    }
+
+    // =========================================================================
+    // 13. NAVIGATION & EVENT BINDINGS
+    // =========================================================================
+    function switchTab(tab) {
+      activeTab = tab;
+      ["home", "import", "notifications", "assistant"].forEach(id => {
+        $(`tab-${id}`).classList.toggle("hidden", id !== tab);
+      });
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      if (tab === "notifications") renderNotifications();
+      if (tab === "assistant") renderAssistantSummary();
+    }
+
+    // Delegated clicks
+    document.addEventListener("click", e => {
+      const target = e.target;
+
+      // Bottom Nav
+      const navBtn = target.closest(".nav-btn");
+      if (navBtn) return switchTab(navBtn.dataset.tab);
+
+      // Schedule course select
+      const selChip = target.closest("[data-select-id]");
+      if (selChip) {
+        const idx = courses.findIndex(c => c.id === selChip.dataset.selectId);
+        if (idx >= 0) { activeIndex = idx; renderHome(); }
+        return;
+      }
+
+      // Schedule empty cell -> Add Course pre-filled
+      const emptyBtn = target.closest("[data-empty-day]");
+      if (emptyBtn) {
+        openCourseForm(null, parseInt(emptyBtn.dataset.emptyDay, 10), emptyBtn.dataset.emptySlot);
+        return;
+      }
+
+      // Detail modal week circle toggle
+      const wkBtn = target.closest("[data-week-idx]");
+      if (wkBtn && detailCourseId) {
+        const c = courses.find(x => x.id === detailCourseId);
+        if (!c) return;
+        const targetCount = parseInt(wkBtn.dataset.weekIdx, 10) + 1;
+        if (targetCount <= c.logs.length) {
+          c.logs = c.logs.slice(0, targetCount - 1);
+        } else {
+          while (c.logs.length < targetCount) c.logs.push({ id: `l_${Date.now()}_${c.logs.length}`, date: formatTodayShort(), note: "" });
+        }
+        saveAll(); renderDetailModal(); renderHome(); renderNotifications(); renderAssistantSummary();
+        return;
+      }
+
+      // Detail modal delete single log
+      const delLog = target.closest("[data-del-log]");
+      if (delLog && detailCourseId) {
+        const c = courses.find(x => x.id === detailCourseId);
+        if (c) {
+          c.logs = c.logs.filter(l => l.id !== delLog.dataset.delLog);
+          saveAll(); renderDetailModal(); renderHome(); renderNotifications(); renderAssistantSummary();
+        }
+        return;
+      }
+
+      // Settings option row -> open sub-modal
+      const optRow = target.closest("[data-sub]");
+      if (optRow) return openSettingsSubModal(optRow.dataset.sub);
+
+      // Sub-modal accent pick
+      const accBtn = target.closest("[data-pick-accent]");
+      if (accBtn) {
+        prefs.accent = accBtn.dataset.pickAccent;
+        saveAll(); applyAccent(); renderHome(); renderSettingsSubModal("accent");
+        return;
+      }
+
+      // Sub-modal default limit pick
+      const defLim = target.closest("[data-def-limit]");
+      if (defLim) {
+        prefs.defaultLimit = parseInt(defLim.dataset.defLimit, 10);
+        saveAll(); updateSettingsBadges(); renderSettingsSubModal("limits");
+        return;
+      }
+
+      // Sub-modal apply all limit
+      if (target.closest("#btnApplyAllLimit")) {
+        courses.forEach(c => { c.limit = prefs.defaultLimit; });
+        saveAll(); renderHome(); updateSettingsBadges(); renderSettingsSubModal("limits");
+        showToast(t("tAppliedAll")(prefs.defaultLimit));
+        return;
+      }
+
+      // Sub-modal per-course limit +/-
+      const limStep = target.closest("[data-limit-step]");
+      if (limStep) {
+        const c = courses.find(x => x.id === limStep.dataset.courseId);
+        if (c) {
+          c.limit = Math.max(1, Math.min(12, c.limit + parseInt(limStep.dataset.limitStep, 10)));
+          saveAll(); renderHome(); updateSettingsBadges(); renderSettingsSubModal("limits");
+        }
+        return;
+      }
+
+      // Sub-modal language pick
+      const langBtn = target.closest("[data-pick-lang]");
+      if (langBtn) {
+        prefs.lang = langBtn.dataset.pickLang;
+        saveAll(); applyLanguage(); showToast(t("tLangSet"));
+        return;
+      }
+
+      // Sub-modal backup export/import
+      if (target.closest("#btnExportJson")) {
+        const blob = new Blob([JSON.stringify({ courses, prefs, exportedAt: new Date().toISOString() }, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `yoklama-asistan-backup-${formatTodayShort()}.json`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast(t("tExported"));
+        return;
+      }
+      if (target.closest("#btnImportJson")) {
+        $("backupFileInput").click();
+        return;
+      }
+
+      // Sub-modal API key save/clear
+      if (target.closest("#btnSaveApiKey")) {
+        localStorage.setItem(STORAGE_KEYS.apiKey, ($("apiKeyInput")?.value || "").trim());
+        updateSettingsBadges(); showToast(t("tSaved"));
+        return;
+      }
+      if (target.closest("#btnClearApiKey")) {
+        localStorage.removeItem(STORAGE_KEYS.apiKey);
+        if ($("apiKeyInput")) $("apiKeyInput").value = "";
+        updateSettingsBadges(); showToast(t("tDeleted"));
+        return;
+      }
+
+      // Sub-modal 2-step Term Reset
+      if (target.closest("#btnResetAbsences")) {
+        if (resetArmState.type === "abs") {
+          clearResetArm();
+          courses.forEach(c => { c.logs = []; });
+          saveAll(); renderHome(); renderNotifications(); renderAssistantSummary(); renderSettingsSubModal("reset");
+          showToast(t("tAbsReset"));
+        } else {
+          clearResetArm();
+          resetArmState.type = "abs";
+          resetArmState.timer = setTimeout(() => { clearResetArm(); if (activeSubModal === "reset") renderSettingsSubModal("reset"); }, 5000);
+          renderSettingsSubModal("reset");
+        }
+        return;
+      }
+      if (target.closest("#btnClearAllCourses")) {
+        if (resetArmState.type === "all") {
+          clearResetArm();
+          courses = []; activeIndex = 0;
+          saveAll(); renderHome(); renderNotifications(); renderAssistantSummary(); updateSettingsBadges(); renderSettingsSubModal("reset");
+          showToast(t("tAllCleared"));
+        } else {
+          clearResetArm();
+          resetArmState.type = "all";
+          resetArmState.timer = setTimeout(() => { clearResetArm(); if (activeSubModal === "reset") renderSettingsSubModal("reset"); }, 5000);
+          renderSettingsSubModal("reset");
+        }
+        return;
+      }
+
+      // Notifications quick +1
+      const qMiss = target.closest("[data-quick-miss]");
+      if (qMiss) {
+        const c = courses.find(x => x.id === qMiss.dataset.quickMiss);
+        if (c) {
+          c.logs.push({ id: `l_${Date.now()}`, date: formatTodayShort(), note: "" });
+          saveAll(); renderHome(); renderNotifications(); renderAssistantSummary();
+          showToast(t("tMissed")(c.name));
+        }
+        return;
+      }
+
+      // Assistant quick chips
+      const chip = target.closest("[data-chip-id]");
+      if (chip) {
+        const label = chip.textContent;
+        appendChat("user", label);
+        appendChat("bot", analyzeQuery(label, chip.dataset.chipId));
+      }
+    });
+
+    // Direct button listeners
+    $("openSettingsBtn").addEventListener("click", openSettingsModal);
+    $("btnCloseSettings").addEventListener("click", closeSettingsModal);
+    $("btnSettingsDone").addEventListener("click", closeSettingsModal);
+    $("btnCloseSubModal").addEventListener("click", closeSettingsSubModal);
+    $("btnSubModalBack").addEventListener("click", closeSettingsSubModal);
+
+    $("btnThemeLight").addEventListener("click", e => setThemeWithWave("light", e));
+    $("btnThemeDark").addEventListener("click", e => setThemeWithWave("dark", e));
+
+    $("openAddCourseBtn").addEventListener("click", () => openCourseForm());
+    $("btnCloseCourseForm").addEventListener("click", closeCourseForm);
+    $("btnSaveCourse").addEventListener("click", saveCourseForm);
+
+    $("btnCloseDetail").addEventListener("click", closeDetailModal);
+    $("btnDetailDone").addEventListener("click", closeDetailModal);
+    $("btnDetailEdit").addEventListener("click", () => {
+      const c = courses.find(x => x.id === detailCourseId);
+      closeDetailModal();
+      if (c) openCourseForm(c);
+    });
+    $("btnDetailDelete").addEventListener("click", () => {
+      if (!deleteArmed) {
+        deleteArmed = true;
+        $("btnDetailDelete").textContent = t("confirmDelete");
+        return;
+      }
+      courses = courses.filter(x => x.id !== detailCourseId);
+      saveAll(); closeDetailModal(); renderHome(); renderNotifications(); renderAssistantSummary(); updateSettingsBadges();
+      showToast(t("tDeleted"));
+    });
+
+    // Focus Deck Steppers
+    $("btnDeckPrevTop").addEventListener("click", () => stepDeck(-1));
+    $("btnDeckNextTop").addEventListener("click", () => stepDeck(1));
+    $("btnDeckPrevBottom").addEventListener("click", () => stepDeck(-1));
+    $("btnDeckNextBottom").addEventListener("click", () => stepDeck(1));
+
+    // Import Tab Controls
+    $("btnModeVision").addEventListener("click", () => {
+      $("btnModeVision").classList.add("active"); $("btnModePaste").classList.remove("active");
+      $("importPanelVision").classList.remove("hidden"); $("importPanelPaste").classList.add("hidden");
+    });
+    $("btnModePaste").addEventListener("click", () => {
+      $("btnModePaste").classList.add("active"); $("btnModeVision").classList.remove("active");
+      $("importPanelPaste").classList.remove("hidden"); $("importPanelVision").classList.add("hidden");
+    });
+    $("btnOpenCamera").addEventListener("click", openCameraModal);
+    $("btnPickGallery").addEventListener("click", () => $("galleryFileInput").click());
+    $("galleryFileInput").addEventListener("change", e => { handleImageFile(e.target.files?.[0]); e.target.value = ""; });
+
+    $("btnCloseCamera").addEventListener("click", closeCameraModal);
+    $("btnSwitchCamera").addEventListener("click", () => {
+      cameraFacing = cameraFacing === "environment" ? "user" : "environment";
+      startCamera();
+    });
+    $("btnCameraShutter").addEventListener("click", captureCameraFrame);
+    $("btnCameraFallback").addEventListener("click", () => { closeCameraModal(); $("galleryFileInput").click(); });
+    $("btnCameraOverlayFallback").addEventListener("click", () => { closeCameraModal(); $("galleryFileInput").click(); });
+
+    $("btnFillSample").addEventListener("click", () => {
+      $("obsPasteArea").value = "Pazartesi 09:00 ANAYASA HUKUKU | Prof. Dr. Kaya | Amfi 1\nÇarşamba 13:30 İKTİSAT | Dr. Demir | Derslik 202";
+    });
+    $("btnParseText").addEventListener("click", () => {
+      importCandidates = parseSmartText($("obsPasteArea").value);
+      if (!importCandidates.length) return showToast(t("tInvalidFile"));
+      renderImportPreview();
+    });
+    $("importPreviewList").addEventListener("change", e => {
+      const idx = e.target.dataset?.candIdx;
+      if (idx !== undefined && importCandidates[idx]) {
+        importCandidates[idx].selected = e.target.checked;
+        $("importSelectedCount").textContent = `${importCandidates.filter(c => c.selected).length} / ${importCandidates.length}`;
+      }
+    });
+    $("btnCancelImport").addEventListener("click", () => {
+      importCandidates = []; $("importPreviewBox").classList.add("hidden");
+    });
+    $("btnConfirmImport").addEventListener("click", () => {
+      const picked = importCandidates.filter(c => c.selected).map(({ selected, ...c }) => c);
+      if (!picked.length) return;
+      courses.push(...picked);
+      saveAll();
+      importCandidates = [];
+      $("importPreviewBox").classList.add("hidden");
+      renderHome(); updateSettingsBadges(); switchTab("home");
+      showToast(t("tImported")(picked.length));
+    });
+
+    // Backup file restore
+    $("backupFileInput").addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      e.target.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          const list = Array.isArray(data) ? data : data.courses;
+          if (!Array.isArray(list)) throw new Error();
+          courses = list.map(c => migrateCourse(c, prefs.defaultLimit)).filter(c => c.name);
+          if (data.prefs) Object.assign(prefs, data.prefs);
+          saveAll(); applyThemeClass(); applyLanguage();
+          showToast(t("tImported")(courses.length));
+        } catch { showToast(t("tInvalidFile")); }
+      };
+      reader.readAsText(file);
+    });
+
+    // Notifications toggles & permission
+    $("toggleRemBefore").addEventListener("click", () => { prefs.remBefore = !prefs.remBefore; saveAll(); renderNotifications(); });
+    $("toggleRemAfter").addEventListener("click", () => { prefs.remAfter = !prefs.remAfter; saveAll(); renderNotifications(); });
+    $("btnRequestNotifPerm").addEventListener("click", async () => {
+      if (!("Notification" in window)) return showToast(t("permUnsupported"));
+      await Notification.requestPermission().catch(() => {});
+      renderNotifications();
+    });
+
+    // Assistant Form
+    $("assistantForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const val = $("assistantInput").value.trim();
+      if (!val) return;
+      $("assistantInput").value = "";
+      appendChat("user", val);
+      appendChat("bot", analyzeQuery(val));
+    });
+
+    // Escape Key Modal Stack + Camera Lifecycle Cleanup
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      if (!$("cameraModal").classList.contains("hidden")) closeCameraModal();
+      else if (!$("settingsSubModal").classList.contains("hidden")) closeSettingsSubModal();
+      else if (!$("settingsModal").classList.contains("hidden")) closeSettingsModal();
+      else if (!$("courseFormModal").classList.contains("hidden")) closeCourseForm();
+      else if (!$("detailModal").classList.contains("hidden")) closeDetailModal();
+    });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stopCameraStream(); });
+    window.addEventListener("pagehide", stopCameraStream);
+
+    // =========================================================================
+    // 14. INITIALIZE APP
+    // =========================================================================
+    applyThemeClass();
+    applyLanguage();
+    initFocusSwipe();
+    appendChat("bot", t("assistantWelcome"));
+    setInterval(updateCountdown, 1000);
+
+    // =========================================================================
+    // 15. DG BLACK & GOLD PWA ICON & ~1.1s OPENING SPLASH ANIMATION
+    // =========================================================================
+    (function initSplashAndPwa() {
+      const splash = $("dgSplashScreen");
+      if (splash) {
+        const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const holdMs = reduced ? 120 : 880;
+        setTimeout(() => {
+          splash.classList.add("splash-out");
+          splash.setAttribute("aria-hidden", "true");
+          setTimeout(() => splash.classList.add("hidden"), 300);
+        }, holdMs);
+      }
+
+      const fallbackSvgHref = $("appFavicon")?.getAttribute("href") || "";
+      const attachManifest = (iconHref, iconType) => {
+        const manifest = {
+          name: "YoklamaAsistan",
+          short_name: "YoklamaAsistan",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#09090b",
+          theme_color: prefs.theme === "dark" ? "#09090b" : "#f4f4f6",
+          icons: [{ src: iconHref, sizes: "512x512", type: iconType, purpose: "any maskable" }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      };
+
+      const renderFallbackPng = () => {
+        try {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement("canvas");
+            c.width = 512; c.height = 512;
+            c.getContext("2d").drawImage(img, 0, 0, 512, 512);
+            const pngUrl = c.toDataURL("image/png");
+            $("appleTouchIcon")?.setAttribute("href", pngUrl);
+            attachManifest(pngUrl, "image/png");
+          };
+          img.src = fallbackSvgHref;
+        } catch {}
+      };
+
+      const probe = new Image();
+      probe.onload = () => {
+        const absUrl = new URL("icon.jpg", window.location.href).href;
+        $("appFavicon")?.setAttribute("href", absUrl);
+        $("appFavicon")?.setAttribute("type", "image/jpeg");
+        $("appleTouchIcon")?.setAttribute("href", absUrl);
+        attachManifest(absUrl, "image/jpeg");
+      };
+      probe.onerror = renderFallbackPng;
+      probe.src = "icon.jpg";
+    })();
+  })();
+  </script>
+</body>
+</html>
+```
